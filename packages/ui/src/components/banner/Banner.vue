@@ -68,7 +68,7 @@ const effectiveColor = computed(() => {
 const colorStyles = computed(() => {
   const c = effectiveColor.value
   if (c === 'neutral') {
-    return 'bg-slate-50 dark:bg-slate-900/60 ring-1 ring-inset ring-slate-200 dark:ring-slate-800 text-slate-800 dark:text-slate-200'
+    return 'bg-muted/60 ring-1 ring-inset ring-border text-foreground'
   }
   if (c === 'success') {
     return 'bg-emerald-50/70 dark:bg-emerald-950/40 ring-1 ring-inset ring-emerald-200 dark:ring-emerald-900/60 text-emerald-900 dark:text-emerald-200'
@@ -79,7 +79,7 @@ const colorStyles = computed(() => {
   if (c === 'error') {
     return 'bg-red-50/70 dark:bg-red-950/40 ring-1 ring-inset ring-red-200 dark:ring-red-900/60 text-red-900 dark:text-red-200'
   }
-  return 'bg-blue-50/70 dark:bg-blue-950/40 ring-1 ring-inset ring-blue-200 dark:ring-blue-900/60 text-blue-950 dark:text-blue-100'
+  return 'bg-primary/10 ring-1 ring-inset ring-primary/25 text-primary-foreground dark:text-primary'
 })
 
 const bannerClasses = computed(() => {

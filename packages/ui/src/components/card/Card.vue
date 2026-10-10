@@ -10,10 +10,10 @@
     >
       <slot name="header">
         <div>
-          <h3 v-if="title" class="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">
+          <h3 v-if="title" class="text-sm font-semibold tracking-tight text-foreground">
             {{ title }}
           </h3>
-          <p v-if="description" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+          <p v-if="description" class="text-xs text-muted-foreground mt-0.5">
             {{ description }}
           </p>
         </div>
@@ -27,7 +27,7 @@
 
     <div
       v-if="$slots.footer"
-      class="px-5 py-3.5 bg-slate-50/50 dark:bg-slate-900/50"
+      class="px-5 py-3.5 bg-muted/40"
     >
       <slot name="footer" />
     </div>
@@ -59,9 +59,9 @@ const props = withDefaults(defineProps<CardProps>(), {
 })
 
 const variantClasses: Record<NonNullable<CardProps['variant']>, string> = {
-  outline: 'bg-white dark:bg-[#0F172A] ring-1 ring-inset ring-slate-200 dark:ring-slate-800 divide-y divide-slate-100 dark:divide-slate-800 shadow-xs',
-  soft: 'bg-slate-50 dark:bg-slate-900/80 divide-y divide-slate-200/50 dark:divide-slate-800/80',
-  subtle: 'bg-slate-50/60 dark:bg-slate-900/40 ring-1 ring-inset ring-slate-200/60 dark:ring-slate-800/60 divide-y divide-slate-200/40 dark:divide-slate-800/50'
+  outline: 'bg-card ring-1 ring-inset ring-border divide-y divide-border/60 shadow-xs',
+  soft: 'bg-muted/60 divide-y divide-border/50',
+  subtle: 'bg-card/70 ring-1 ring-inset ring-border/70 divide-y divide-border/40'
 }
 
 const paddingClasses: Record<NonNullable<CardProps['padding']>, string> = {
@@ -75,7 +75,7 @@ const cardClasses = computed(() => {
   return cn(
     'relative rounded-xl overflow-hidden transition-all duration-150',
     variantClasses[props.variant],
-    props.hoverable && 'hover:ring-slate-300 dark:hover:ring-slate-700 hover:shadow-sm cursor-pointer',
+    props.hoverable && 'hover:ring-ring/50 hover:shadow-sm cursor-pointer',
     props.class
   )
 })

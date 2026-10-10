@@ -112,10 +112,10 @@ const computedTitle = computed(() => props.title ?? defaultTitles[props.type])
 
 const styleMap: Record<CalloutType, { container: string; iconClass: string; titleClass: string; contentClass: string }> = {
   note: {
-    container: 'border-slate-300/80 bg-slate-100/70 dark:border-slate-800 dark:bg-slate-900/60',
-    iconClass: 'text-slate-600 dark:text-slate-300',
-    titleClass: 'text-slate-900 dark:text-slate-100',
-    contentClass: 'text-slate-700 dark:text-slate-300'
+    container: 'border-border bg-muted/60 text-foreground',
+    iconClass: 'text-muted-foreground',
+    titleClass: 'text-foreground',
+    contentClass: 'text-muted-foreground'
   },
   tip: {
     container: 'border-emerald-500/25 bg-emerald-500/[0.06] dark:border-emerald-500/30 dark:bg-emerald-500/10',
@@ -124,10 +124,10 @@ const styleMap: Record<CalloutType, { container: string; iconClass: string; titl
     contentClass: 'text-emerald-950/90 dark:text-emerald-200/90'
   },
   info: {
-    container: 'border-[#2563EB]/25 bg-[#2563EB]/[0.05] dark:border-[#70ACFE]/30 dark:bg-[#2563EB]/10',
-    iconClass: 'text-[#2563EB] dark:text-[#70ACFE]',
-    titleClass: 'text-[#1D4ED8] dark:text-[#70ACFE]',
-    contentClass: 'text-slate-800 dark:text-slate-200'
+    container: 'border-primary/25 bg-primary/[0.05] dark:border-primary/30 dark:bg-primary/10',
+    iconClass: 'text-primary',
+    titleClass: 'text-primary dark:text-primary',
+    contentClass: 'text-foreground/90'
   },
   warning: {
     container: 'border-amber-500/30 bg-amber-500/[0.07] dark:border-amber-400/30 dark:bg-amber-400/10',
