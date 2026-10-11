@@ -84,6 +84,11 @@ const groups: DocGroup[] = [
         title: "SearchInput 搜索框",
         description: "带图标、清空、加载、快捷键与联想结果下拉的通用前端搜索框。",
       },
+      {
+        name: "secret-field",
+        title: "SecretField 敏感信息",
+        description: "支持掩码、显隐切换与安全复制的凭据输入组件。",
+      },
       { name: "date-picker", title: "DatePicker 日期选择", description: "单日期与日期范围筛选。" },
     ],
   },
