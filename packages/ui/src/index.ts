@@ -5,6 +5,7 @@ export * from "./components/card";
 export * from "./components/component-example";
 export * from "./components/api-table";
 export * from "./components/api-reference";
+export * from "./components/feedback-bar";
 export * from "./components/page-header";
 export * from "./components/banner";
 export * from "./components/input";

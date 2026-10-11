@@ -240,6 +240,11 @@ const groups: DocGroup[] = [
         title: "Markdown 渲染系统",
         description: "面向开发者文档的受控 Markdown/GFM 与扩展指令渲染器。",
       },
+      {
+        name: "feedback-bar",
+        title: "FeedbackBar 文档反馈",
+        description: "编辑页面、报告问题、复制链接、分享与文档帮助反馈。",
+      },
     ],
   },
   {
