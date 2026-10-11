@@ -39,6 +39,11 @@ const groups: DocGroup[] = [
         description: "带复制、行号和文件标识的代码展示。",
       },
       {
+        name: "api-reference",
+        title: "ApiReference API 参考",
+        description: "展示 Props、Events、Slots 与 Exposes 的文档 API 表格。",
+      },
+      {
         name: "copy-snippet",
         title: "CopySnippet 命令行代码块",
         description: "支持多包管理器/环境切换与一键复制的命令行复合块。",
