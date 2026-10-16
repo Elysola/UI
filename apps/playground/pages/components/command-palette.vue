@@ -15,7 +15,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { CommandGroup, CommandItem } from '@recloudstudio/ui'
+import type { CommandGroup, CommandItem } from '@elysola/ui'
 
 const open = ref(false)
 const selected = ref('')
@@ -44,7 +44,7 @@ function selectCommand(item: CommandItem) {
 
 const rcCode0 = `<script setup lang="ts">
 import { ref } from 'vue'
-import type { CommandGroup, CommandItem } from '@recloudstudio/ui'
+import type { CommandGroup, CommandItem } from '@elysola/ui'
 
 const open = ref(false)
 const groups: CommandGroup[] = [{

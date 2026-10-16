@@ -49,7 +49,7 @@
 </template>
 
 <script setup lang="ts">
-import { StatusBadge } from '@recloudstudio/ui'
+import { StatusBadge } from '@elysola/ui'
 
 const codePresets = `<div class="flex flex-wrap gap-3">
   <StatusBadge status="online" />

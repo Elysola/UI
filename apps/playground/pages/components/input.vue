@@ -13,7 +13,7 @@
       <div class="grid gap-5 sm:grid-cols-2">
         <Input v-model="s1" size="sm" placeholder="Small" />
         <Input v-model="s2" size="lg" placeholder="Large" />
-        <Input v-model="s3" placeholder="gateway.recloud.studio">
+        <Input v-model="s3" placeholder="gateway.elysola.org">
           <template #leading>https://</template>
         </Input>
         <Input v-model="s4" placeholder="搜索节点…" disabled />
@@ -43,7 +43,7 @@ const rcCode0 = `<div class="grid gap-5 sm:grid-cols-2">
 const rcCode1 = `<div class="grid gap-5 sm:grid-cols-2">
   <Input v-model="s1" size="sm" placeholder="Small" />
   <Input v-model="s2" size="lg" placeholder="Large" />
-  <Input v-model="s3" placeholder="gateway.recloud.studio">
+  <Input v-model="s3" placeholder="gateway.elysola.org">
     <template #leading>https://</template>
   </Input>
   <Input v-model="s4" placeholder="搜索节点…" disabled />

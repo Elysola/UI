@@ -1,5 +1,5 @@
 {
-  description = "ReCloud Studio Official UI Design System and Component Library";
+  description = "Elysola Official UI Design System and Component Library";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -13,7 +13,7 @@
       in
       {
         devShells.default = pkgs.mkShell {
-          name = "recloud-ui-dev";
+          name = "elysola-ui-dev";
           buildInputs = with pkgs; [
             bun
             nodejs
@@ -22,7 +22,7 @@
           ];
 
           shellHook = ''
-            echo "ReCloud Studio UI Development Shell"
+            echo "Elysola UI Development Shell"
             echo "Bun $(bun --version) | Node $(node --version)"
           '';
         };

@@ -105,6 +105,6 @@ const envTitle = computed(() => {
 
 const commitUrl = computed(() => {
   if (!commitSha.value) return ''
-  return `https://github.com/ReCloudStudio/UI/commit/${commitSha.value}`
+  return `https://github.com/Elysola/UI/commit/${commitSha.value}`
 })
 </script>

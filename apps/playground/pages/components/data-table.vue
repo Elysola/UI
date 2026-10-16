@@ -43,8 +43,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { DataTableDensity, DataTableSort } from '@recloudstudio/ui'
-import { StatusBadge } from '@recloudstudio/ui'
+import type { DataTableDensity, DataTableSort } from '@elysola/ui'
+import { StatusBadge } from '@elysola/ui'
 const density = ref<DataTableDensity>('compact')
 const columns = [
   { key: 'name', label: '节点' },

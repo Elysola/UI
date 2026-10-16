@@ -8,7 +8,7 @@
     xmlns="http://www.w3.org/2000/svg"
     :class="className"
   >
-    <title>ReCloud Icon</title>
+    <title>Elysola Icon</title>
     <defs>
       <linearGradient
         :id="gradientId"
@@ -47,5 +47,5 @@ const props = withDefaults(
 )
 
 const rawId = useId()
-const gradientId = `recloud-logo-grad-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`
+const gradientId = `elysola-logo-grad-${rawId.replace(/[^a-zA-Z0-9_-]/g, '')}`
 </script>

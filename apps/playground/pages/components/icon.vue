@@ -136,8 +136,8 @@
 </template>
 
 <script setup lang="ts">
-import { Settings } from '@recloudstudio/ui/icons'
-import { registerIconResolver } from '@recloudstudio/ui'
+import { Settings } from '@elysola/ui/icons'
+import { registerIconResolver } from '@elysola/ui'
 
 // 注册示范用前缀解析器
 registerIconResolver('cloud', (name) => {
@@ -194,7 +194,7 @@ const sizesCode = `<template>
   <Icon icon="lucide:shield-check" size="2.5rem" />
 </template>`
 
-const customResolverCode = `import { registerIconResolver } from '@recloudstudio/ui'
+const customResolverCode = `import { registerIconResolver } from '@elysola/ui'
 
 // 注册自定义前缀
 registerIconResolver('cloud', (name) => {

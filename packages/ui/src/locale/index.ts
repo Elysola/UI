@@ -7,7 +7,7 @@ export interface LocaleContext {
   setLocale: (name: string, customMessages?: DeepPartial<LocaleMessages>) => void;
 }
 
-export const LOCALE_INJECTION_KEY: InjectionKey<LocaleContext> = Symbol("recloud:locale");
+export const LOCALE_INJECTION_KEY: InjectionKey<LocaleContext> = Symbol("elysola:locale");
 
 const builtInLocales: Record<string, LocaleMessages> = {
   "zh-CN": zhCN,

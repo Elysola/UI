@@ -17,7 +17,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { DateRangeValue } from '@recloudstudio/ui'
+import type { DateRangeValue } from '@elysola/ui'
 
 const date = ref('2026-10-04')
 const range = ref<DateRangeValue>({ start: '2026-09-28', end: '2026-10-04' })

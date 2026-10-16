@@ -25,7 +25,7 @@
 </template>
 
 <script setup lang="ts">
-import { ApiReference } from '@recloudstudio/ui'
+import { ApiReference } from '@elysola/ui'
 
 const propsRows = [
   { name: 'modelValue', type: 'string', default: "''", required: true, description: '受控组件值。', version: 'v1.0' },

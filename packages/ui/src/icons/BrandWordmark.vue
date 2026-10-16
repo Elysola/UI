@@ -5,7 +5,7 @@
       :style="{ fontSize: `${fontSize}px`, lineHeight: 1 }"
       class="font-semibold tracking-tight text-[#1E63CE] dark:text-[#70ACFE]"
     >
-      ReCloud Studio
+      Elysola
     </span>
   </div>
 </template>

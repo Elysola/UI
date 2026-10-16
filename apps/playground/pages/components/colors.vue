@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-10">
-    <PageHeader group="Design Tokens" title="色彩与渐变" description="ReCloud Studio 品牌色度刻度与 180° 垂直天蓝渐变，配合克制的中性语义色层级，构成整个组件库的视觉基底。" />
+    <PageHeader group="Design Tokens" title="色彩与渐变" description="Elysola 品牌色度刻度与 180° 垂直天蓝渐变，配合克制的中性语义色层级，构成整个组件库的视觉基底。" />
 
     <ComponentExample title="品牌色刻度" description="从天蓝到深品牌蓝的连续刻度，用于渐变节点与强调背景。">
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2.5">
@@ -35,7 +35,7 @@
 </template>
 
 <script setup lang="ts">
-import { BrandLogo } from '@recloudstudio/ui/icons'
+import { BrandLogo } from '@elysola/ui/icons'
 
 const swatches = [
   { name: 'brand-50', hex: '#C8E0FD', text: '#0E1726' },

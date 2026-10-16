@@ -3,7 +3,7 @@
     <div>
       <h1 class="text-3xl font-bold tracking-tight text-slate-900 dark:text-slate-100">i18n 国际化</h1>
       <p class="mt-2 text-base text-slate-600 dark:text-slate-400">
-        ReCloud UI 提供全局上下文注入与按组件提取的轻量国际化机制。支持开箱即用的简体中文（<code>zh-CN</code>）与英文（<code>en-US</code>），无需引入沉重外部框架，也可与 vue-i18n 深度打通。
+        Elysola UI 提供全局上下文注入与按组件提取的轻量国际化机制。支持开箱即用的简体中文（<code>zh-CN</code>）与英文（<code>en-US</code>），无需引入沉重外部框架，也可与 vue-i18n 深度打通。
       </p>
     </div>
 
@@ -109,7 +109,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { provideLocale } from '@recloudstudio/ui'
+import { provideLocale } from '@elysola/ui'
 
 const { locale, setLocale } = provideLocale('zh-CN')
 const page = ref(2)
@@ -159,7 +159,7 @@ function setCustomOverride() {
 }
 
 const usageCode = `// 1. 在根组件或插件中注入语言包
-import { provideLocale, zhCN, enUS } from '@recloudstudio/ui'
+import { provideLocale, zhCN, enUS } from '@elysola/ui'
 
 // 提供默认语言
 const { locale, setLocale } = provideLocale('zh-CN')
@@ -176,7 +176,7 @@ setLocale('zh-CN', {
 })
 
 // 2. 组件内部如果需要消费当前国际化消息：
-import { useComponentLocale } from '@recloudstudio/ui'
+import { useComponentLocale } from '@elysola/ui'
 const loc = useComponentLocale('pagination')
 console.log(loc.value.prev)`
 </script>

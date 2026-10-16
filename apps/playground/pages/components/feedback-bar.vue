@@ -11,10 +11,10 @@
       :code="codeExample"
     >
       <FeedbackBar
-        edit-url="https://github.com/recloudstudio/ui/edit/dev/README.md"
-        issue-url="https://github.com/recloudstudio/ui/issues/new"
+        edit-url="https://github.com/elysola/ui/edit/dev/README.md"
+        issue-url="https://github.com/elysola/ui/issues/new"
         updated-at="2026-10-02"
-        page-url="https://ui.recloud.studio/components/button"
+        page-url="https://ui.elysola.org/components/button"
       />
     </ComponentExample>
 
@@ -25,13 +25,13 @@
 </template>
 
 <script setup lang="ts">
-import { FeedbackBar } from '@recloudstudio/ui'
+import { FeedbackBar } from '@elysola/ui'
 
 const codeExample = `<FeedbackBar
-  edit-url="https://github.com/recloudstudio/ui/edit/dev/README.md"
-  issue-url="https://github.com/recloudstudio/ui/issues/new"
+  edit-url="https://github.com/elysola/ui/edit/dev/README.md"
+  issue-url="https://github.com/elysola/ui/issues/new"
   updated-at="2026-10-02"
-  page-url="https://ui.recloud.studio/components/button"
+  page-url="https://ui.elysola.org/components/button"
 />`
 
 const apiRows = [

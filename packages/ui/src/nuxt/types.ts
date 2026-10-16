@@ -21,6 +21,6 @@ export interface ModuleOptions {
 export const defaultOptions: ModuleOptions = {
   prefix: "Re",
   injectTheme: true,
-  themeStorageKey: "recloud-theme",
+  themeStorageKey: "elysola-theme",
   injectThemeScript: true,
 };

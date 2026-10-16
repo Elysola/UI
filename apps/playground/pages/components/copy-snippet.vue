@@ -25,11 +25,11 @@
     >
       <div class="max-w-xl space-y-3">
         <CopySnippet
-          command="curl -fsSL https://recloud.studio/install.sh | bash"
+          command="curl -fsSL https://elysola.org/install.sh | bash"
           variant="subtle"
         />
         <CopySnippet
-          command="kubectl get pods -n recloud-prod --watch"
+          command="kubectl get pods -n elysola-prod --watch"
           prefix=">"
           variant="ghost"
         />
@@ -43,27 +43,27 @@
 </template>
 
 <script setup lang="ts">
-import { CopySnippet } from '@recloudstudio/ui'
+import { CopySnippet } from '@elysola/ui'
 
 const installCommands = [
-  { label: 'bun', command: 'bun add @recloudstudio/ui' },
-  { label: 'pnpm', command: 'pnpm add @recloudstudio/ui' },
-  { label: 'npm', command: 'npm install @recloudstudio/ui' },
-  { label: 'yarn', command: 'yarn add @recloudstudio/ui' }
+  { label: 'bun', command: 'bun add @elysola/ui' },
+  { label: 'pnpm', command: 'pnpm add @elysola/ui' },
+  { label: 'npm', command: 'npm install @elysola/ui' },
+  { label: 'yarn', command: 'yarn add @elysola/ui' }
 ]
 
 const codeMulti = `<CopySnippet
   :commands="[
-    { label: 'bun', command: 'bun add @recloudstudio/ui' },
-    { label: 'pnpm', command: 'pnpm add @recloudstudio/ui' },
-    { label: 'npm', command: 'npm install @recloudstudio/ui' },
-    { label: 'yarn', command: 'yarn add @recloudstudio/ui' }
+    { label: 'bun', command: 'bun add @elysola/ui' },
+    { label: 'pnpm', command: 'pnpm add @elysola/ui' },
+    { label: 'npm', command: 'npm install @elysola/ui' },
+    { label: 'yarn', command: 'yarn add @elysola/ui' }
   ]"
   variant="outline"
 />`
 
 const codeSingle = `<CopySnippet
-  command="curl -fsSL https://recloud.studio/install.sh | bash"
+  command="curl -fsSL https://elysola.org/install.sh | bash"
   variant="subtle"
 />`
 

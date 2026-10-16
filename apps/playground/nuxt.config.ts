@@ -17,13 +17,13 @@ export default defineNuxtConfig({
   modules: [
     [
       // Dev 加载 Nuxt 模块源码，组件自动注册随之指向 packages/ui/src。
-      isDev ? uiSrc("nuxt/index.ts") : "@recloudstudio/ui/nuxt",
+      isDev ? uiSrc("nuxt/index.ts") : "@elysola/ui/nuxt",
       { prefix: "", injectTheme: false },
     ],
   ],
   app: {
     head: {
-      title: "ReCloud UI · ReCloud Studio 设计系统",
+      title: "Elysola UI · Elysola 设计系统",
       script: [
         {
           // 首屏应用完整的主题偏好，避免 Vue hydration 前的颜色、密度与圆角闪烁。
@@ -50,13 +50,13 @@ export default defineNuxtConfig({
           resolve: {
             // 子路径必须排在包名之前：字符串别名按前缀匹配，顺序即优先级。
             alias: {
-              "@recloudstudio/ui/icons": uiSrc("icons/index.ts"),
-              "@recloudstudio/ui/markdown": uiSrc("markdown/index.ts"),
-              "@recloudstudio/ui": uiSrc("index.ts"),
+              "@elysola/ui/icons": uiSrc("icons/index.ts"),
+              "@elysola/ui/markdown": uiSrc("markdown/index.ts"),
+              "@elysola/ui": uiSrc("index.ts"),
             },
           },
           // Dev 下 SSR 同样走源码，避免服务端 external 到 dist 造成双实例。
-          ssr: { noExternal: [/^@recloudstudio\/ui(\/.*)?$/] },
+          ssr: { noExternal: [/^@elysola\/ui(\/.*)?$/] },
         }
       : {}),
   },

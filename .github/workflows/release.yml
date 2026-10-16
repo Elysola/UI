@@ -58,8 +58,8 @@ jobs:
       - id: published
         run: |
           version="${GITHUB_REF_NAME#v}"
-          if npm view "@recloudstudio/ui@$version" version --registry="$REGISTRY" 2>/dev/null | grep -qx "$version"; then
-            echo "@recloudstudio/ui@$version is already on $REGISTRY; skipping publish."
+          if npm view "@elysola/ui@$version" version --registry="$REGISTRY" 2>/dev/null | grep -qx "$version"; then
+            echo "@elysola/ui@$version is already on $REGISTRY; skipping publish."
             echo "exists=true" >> "$GITHUB_OUTPUT"
           fi
         env:

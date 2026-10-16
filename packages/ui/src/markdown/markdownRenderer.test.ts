@@ -9,9 +9,9 @@ describe("MarkdownRenderer component", () => {
   });
 
   it("compiles AST and exposes metadata ready for renderer consumption", () => {
-    const doc = compileMarkdown('# Hello ReCloud\n\n:::info{title="Doc"}\nBody\n:::');
+    const doc = compileMarkdown('# Hello Elysola\n\n:::info{title="Doc"}\nBody\n:::');
     expect(doc.type).toBe("document");
-    expect(doc.headings).toEqual([{ id: "hello-recloud", title: "Hello ReCloud", level: 1 }]);
+    expect(doc.headings).toEqual([{ id: "hello-elysola", title: "Hello Elysola", level: 1 }]);
     expect(doc.children).toHaveLength(2);
   });
 });

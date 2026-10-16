@@ -11,7 +11,7 @@ interface HighlighterCache {
  * Nuxt may emit auto-imported components into separate SSR chunks. A Symbol.for-backed cache
  * gives every module instance in the same prerender process one Shiki pipeline and grammar cache.
  */
-const CACHE_KEY = Symbol.for("@recloudstudio/ui/code-block-highlighter");
+const CACHE_KEY = Symbol.for("@elysola/ui/code-block-highlighter");
 const globalCache = globalThis as typeof globalThis & Record<symbol, HighlighterCache | undefined>;
 
 const getCache = (): HighlighterCache => {

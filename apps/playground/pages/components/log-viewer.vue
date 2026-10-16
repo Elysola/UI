@@ -36,8 +36,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Button, LogViewer } from '@recloudstudio/ui'
-import type { LogEntry } from '@recloudstudio/ui'
+import { Button, LogViewer } from '@elysola/ui'
+import type { LogEntry } from '@elysola/ui'
 
 const sampleLogs = ref<LogEntry[]>([
   { timestamp: '14:22:01.102', level: 'info', message: 'Starting application server on port :8080 (release mode)' },

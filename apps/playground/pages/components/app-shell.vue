@@ -22,7 +22,7 @@
               <template #header="{ collapsed: headerCollapsed }">
                 <div class="flex items-center justify-between gap-2">
                   <span class="truncate text-sm font-semibold text-[var(--foreground)]">
-                    {{ headerCollapsed ? 'RC' : 'ReCloud Console' }}
+                    {{ headerCollapsed ? 'RC' : 'Elysola Console' }}
                   </span>
                   <button
                     class="hidden rounded-md p-1.5 text-[var(--muted-foreground)] hover:bg-[var(--muted)] hover:text-[var(--foreground)] lg:inline-flex"
@@ -73,7 +73,7 @@
           </template>
 
           <template #mobile-menu-trigger>
-            <Sheet v-model:open="mobileNavigationOpen" side="left" size="17rem" title="ReCloud Console">
+            <Sheet v-model:open="mobileNavigationOpen" side="left" size="17rem" title="Elysola Console">
               <template #trigger>
                 <Button variant="ghost" color="neutral" size="sm" aria-label="打开导航">
                   <Menu class="size-4" />
@@ -135,7 +135,7 @@ import {
   PanelLeftOpen,
   Settings,
   Webhook
-} from '@recloudstudio/ui/icons'
+} from '@elysola/ui/icons'
 
 const collapsed = ref(false)
 const mobileNavigationOpen = ref(false)

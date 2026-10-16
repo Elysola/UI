@@ -98,7 +98,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { SearchInput, type SearchSuggestion } from '@recloudstudio/ui'
+import { SearchInput, type SearchSuggestion } from '@elysola/ui'
 
 const basicQuery = ref('')
 const lastSearch = ref('')

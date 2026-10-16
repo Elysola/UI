@@ -17,7 +17,7 @@
         <div class="flex items-center gap-3">
           <Avatar fallback="RS" size="lg" status="online" class="bg-blue-100 text-[#1E63CE] dark:bg-blue-950/60 dark:text-[#70ACFE]" />
           <div>
-            <div class="text-sm font-semibold text-slate-900 dark:text-white">ReCloud Edge</div>
+            <div class="text-sm font-semibold text-slate-900 dark:text-white">Elysola Edge</div>
             <div class="text-sm text-slate-500 dark:text-slate-400">CN-HK1 · 128 个节点在线</div>
           </div>
         </div>
@@ -44,7 +44,7 @@ const rcCode1 = `<div class="flex items-center justify-between gap-4 max-w-sm">
   <div class="flex items-center gap-3">
     <Avatar fallback="RS" size="lg" status="online" class="bg-blue-100 text-[#1E63CE] dark:bg-blue-950/60 dark:text-[#70ACFE]" />
     <div>
-      <div class="text-sm font-semibold text-slate-900 dark:text-white">ReCloud Edge</div>
+      <div class="text-sm font-semibold text-slate-900 dark:text-white">Elysola Edge</div>
       <div class="text-sm text-slate-500 dark:text-slate-400">CN-HK1 · 128 个节点在线</div>
     </div>
   </div>

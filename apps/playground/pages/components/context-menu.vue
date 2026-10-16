@@ -22,7 +22,7 @@
 </template>
 
 <script setup lang="ts">
-import { useToast } from '@recloudstudio/ui'
+import { useToast } from '@elysola/ui'
 const { toast } = useToast()
 
 const rcCode0 = `<ContextMenu :items="[

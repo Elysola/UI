@@ -14,8 +14,8 @@ export * from "./types";
 
 const module: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
   meta: {
-    name: "@recloudstudio/ui",
-    configKey: "recloudUI",
+    name: "@elysola/ui",
+    configKey: "elysolaUI",
     compatibility: {
       nuxt: "^4.0.0",
     },
@@ -23,20 +23,20 @@ const module: NuxtModule<ModuleOptions> = defineNuxtModule<ModuleOptions>({
   defaults: {
     prefix: "Re",
     injectTheme: true,
-    themeStorageKey: "recloud-theme",
+    themeStorageKey: "elysola-theme",
     injectThemeScript: true,
   },
   setup(options, nuxt) {
     const resolver = createResolver(import.meta.url);
 
     addTypeTemplate({
-      filename: "types/recloud-ui.d.ts",
+      filename: "types/elysola-ui.d.ts",
       getContents: () => `declare module 'nuxt/schema' {
   interface NuxtConfig {
-    recloudUI?: import('@recloudstudio/ui/nuxt').ModuleOptions
+    elysolaUI?: import('@elysola/ui/nuxt').ModuleOptions
   }
   interface NuxtOptions {
-    recloudUI?: import('@recloudstudio/ui/nuxt').ModuleOptions
+    elysolaUI?: import('@elysola/ui/nuxt').ModuleOptions
   }
 }
 export {}`,
@@ -50,7 +50,7 @@ export {}`,
     if (options.injectThemeScript) {
       nuxt.options.app.head.script ||= [];
       nuxt.options.app.head.script.unshift({
-        key: "recloud-theme-init",
+        key: "elysola-theme-init",
         innerHTML: createThemeInitScript(options.themeStorageKey),
         tagPosition: "head",
       });
@@ -66,7 +66,7 @@ export {}`,
     });
 
     addImportsSources({
-      from: "@recloudstudio/ui",
+      from: "@elysola/ui",
       imports: ["useTheme", "useToast"],
     });
   },

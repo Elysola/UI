@@ -22,7 +22,7 @@
       </template>
       <template #actions>
         <Button
-          href="https://github.com/ReCloudStudio"
+          href="https://github.com/Elysola"
           target="_blank"
           rel="noopener"
           variant="outline"
@@ -56,8 +56,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { BrandWordmark, Sun, Moon } from '@recloudstudio/ui/icons'
-import { useTheme, type NavTreeGroup } from '@recloudstudio/ui'
+import { BrandWordmark, Sun, Moon } from '@elysola/ui/icons'
+import { useTheme, type NavTreeGroup } from '@elysola/ui'
 import { docGroups, docPath } from '~/utils/catalog'
 
 const route = useRoute()

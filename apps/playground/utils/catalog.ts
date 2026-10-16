@@ -12,7 +12,7 @@ export interface DocGroup {
 const groups: DocGroup[] = [
   {
     label: "指南",
-    items: [{ name: "index", title: "介绍", description: "ReCloud UI 设计哲学与快速开始。" }],
+    items: [{ name: "index", title: "介绍", description: "Elysola UI 设计哲学与快速开始。" }],
   },
   {
     label: "Design Tokens",

@@ -11,7 +11,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@recloudstudio/ui": "workspace:*",
+    "@elysola/ui": "workspace:*",
     "nuxt": "^4.0.0",
     "vue-router": "^5.3.1"
   },

@@ -16,7 +16,7 @@
 
 <script setup lang="ts">
 const deploymentEvents = [
-  { id: 'build', title: '构建已完成', description: '镜像 recloud/gateway:2026.04.18 已推送至生产仓库。', timestamp: '10:32', status: 'success', actor: 'CI Pipeline', metadata: 'sha: 7af19c2' },
+  { id: 'build', title: '构建已完成', description: '镜像 elysola/gateway:2026.04.18 已推送至生产仓库。', timestamp: '10:32', status: 'success', actor: 'CI Pipeline', metadata: 'sha: 7af19c2' },
   { id: 'review', title: '变更已批准', description: '生产环境策略检查通过，开始滚动部署。', timestamp: '10:35', status: 'info', actor: 'Lin Chen' },
   { id: 'rollback', title: '健康检查延迟升高', description: '一个实例未能在预期时间内就绪，系统继续观察。', timestamp: '10:38', status: 'warning', actor: 'Deploy Controller' }
 ]

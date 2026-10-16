@@ -1,17 +1,17 @@
 {
-  "name": "@recloudstudio/ui",
+  "name": "@elysola/ui",
   "version": "0.4.0",
-  "description": "ReCloud Studio official accessible UI design system and component library",
+  "description": "Elysola official accessible UI design system and component library",
   "type": "module",
   "license": "AGPL-3.0-only",
-  "author": "ReCloud Studio <contact@worldexecute.me>",
-  "homepage": "https://ui.worldexecute.me",
+  "author": "Elysola <contact@elysola.org>",
+  "homepage": "https://ui.elysola.org",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ReCloudStudio/UI.git",
+    "url": "git+https://github.com/Elysola/UI.git",
     "directory": "packages/ui"
   },
-  "bugs": "https://github.com/ReCloudStudio/UI/issues",
+  "bugs": "https://github.com/Elysola/UI/issues",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",

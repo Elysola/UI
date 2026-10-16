@@ -11,7 +11,7 @@ Install the package via bun:
 Here is an [example link](https://example.com).
 
 \`\`\`bash
-bun add @recloudstudio/ui
+bun add @elysola/ui
 \`\`\`
 `;
 
@@ -20,7 +20,7 @@ bun add @recloudstudio/ui
     expect(doc.links).toEqual([{ href: "https://example.com", title: undefined, external: true }]);
     expect(doc.codeBlocks).toHaveLength(1);
     expect(doc.codeBlocks[0]?.language).toBe("bash");
-    expect(doc.codeBlocks[0]?.code.trim()).toBe("bun add @recloudstudio/ui");
+    expect(doc.codeBlocks[0]?.code.trim()).toBe("bun add @elysola/ui");
   });
 
   it("slugifies headings with duplicate deduplication", () => {
@@ -106,11 +106,11 @@ Edit nuxt.config.ts.
 :::code-group
 
 \`\`\`bash [bun]
-bun add @recloudstudio/ui
+bun add @elysola/ui
 \`\`\`
 
 \`\`\`bash [pnpm]
-pnpm add @recloudstudio/ui
+pnpm add @elysola/ui
 \`\`\`
 
 :::
@@ -122,7 +122,7 @@ pnpm add @recloudstudio/ui
     if (group && group.type === "codeGroup") {
       expect(group.tabs.map((tab) => tab.label)).toEqual(["bun", "pnpm"]);
       expect(group.children).toHaveLength(2);
-      expect(group.children[0]?.code.trim()).toBe("bun add @recloudstudio/ui");
+      expect(group.children[0]?.code.trim()).toBe("bun add @elysola/ui");
     }
   });
 
@@ -130,12 +130,12 @@ pnpm add @recloudstudio/ui
     const md = `
 [Click me](javascript:alert(1))
 ![Malicious](javascript:evil())
-[Safe Link](https://worldexecute.me)
+[Safe Link](https://elysola.org)
 `;
 
     const doc = compileMarkdown(md);
     expect(doc.links).toEqual([
-      { href: "https://worldexecute.me", title: undefined, external: true },
+      { href: "https://elysola.org", title: undefined, external: true },
     ]);
   });
 });

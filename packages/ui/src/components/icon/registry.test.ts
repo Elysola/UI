@@ -64,7 +64,7 @@ describe("Icon registry and classification", () => {
   });
 
   it("resolves image URLs synchronously", () => {
-    const url = "https://ui.worldexecute.me/icon.svg";
+    const url = "https://ui.elysola.org/icon.svg";
     const result = resolveIconSource(url);
     expect(result).toEqual({ kind: "image", src: url });
   });

@@ -3,7 +3,7 @@ import { computed, onMounted, ref } from "vue";
 /** `auto` is retained as a backwards-compatible alias for `system`. */
 export type ThemeMode = "light" | "dark" | "system" | "auto";
 export type ResolvedThemeMode = "light" | "dark";
-export type ThemePalette = "recloud" | "ocean" | "violet" | "slate";
+export type ThemePalette = "elysola" | "ocean" | "violet" | "slate";
 export type ThemeDensity = "compact" | "comfortable" | "spacious";
 export type ThemeRadius = "none" | "sm" | "md" | "lg";
 export type ThemeShadow = "none" | "sm" | "md" | "lg";
@@ -27,7 +27,7 @@ export interface UseThemeOptions {
 
 const defaults: ThemePreferences = {
   mode: "system",
-  palette: "recloud",
+  palette: "elysola",
   density: "comfortable",
   radius: "md",
   shadow: "sm",
@@ -37,7 +37,7 @@ const preferences = ref<ThemePreferences>({ ...defaults });
 const systemIsDark = ref(false);
 let initialized = false;
 let mediaQuery: MediaQueryList | undefined;
-let storageKey = "recloud-theme";
+let storageKey = "elysola-theme";
 
 function normalizeMode(mode: ThemeMode): "light" | "dark" | "system" {
   return mode === "auto" ? "system" : mode;

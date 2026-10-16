@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate component doc pages for the ReCloud UI playground."""
+"""Generate component doc pages for the Elysola UI playground."""
 import os
 
 DIR = os.path.dirname(os.path.abspath(__file__)) + '/pages/components'
@@ -120,7 +120,7 @@ page('avatar', 'Avatar 头像', '图像、降级文本与在线状态四态圆�
         <div class="flex items-center gap-3">
           <Avatar fallback="RS" size="lg" status="online" class="bg-blue-100 text-[#1E63CE] dark:bg-blue-950/60 dark:text-[#70ACFE]" />
           <div>
-            <div class="text-sm font-semibold text-slate-900 dark:text-white">ReCloud Edge</div>
+            <div class="text-sm font-semibold text-slate-900 dark:text-white">Elysola Edge</div>
             <div class="text-sm text-slate-500 dark:text-slate-400">CN-HK1 · 128 个节点在线</div>
           </div>
         </div>
@@ -156,7 +156,7 @@ page('input', 'Input 输入框', '带标签、提示文案与错误态的文本�
     ex('尺寸与前后缀', '''      <div class="grid gap-5 sm:grid-cols-2">
         <Input v-model="s1" size="sm" placeholder="Small" />
         <Input v-model="s2" size="lg" placeholder="Large" />
-        <Input v-model="s3" placeholder="gateway.recloud.studio">
+        <Input v-model="s3" placeholder="gateway.elysola.org">
           <template #leading><span class="pl-3 text-slate-400 text-sm">https://</span></template>
         </Input>
         <Input v-model="s4" placeholder="搜索节点…" disabled />
@@ -166,7 +166,7 @@ page('input', 'Input 输入框', '带标签、提示文案与错误态的文本�
 # ---------------- Textarea ----------------
 page('textarea', 'Textarea 文本域', '多行文本输入，与 Input 共享标签与错误态体系。', [
     ex('基础', '''      <Textarea v-model="val" label="服务注释" placeholder="补充集群用途、负责人与回滚方案…" hint="最多 500 字" :rows="4" />''', 'rows 控制初始高度。'),
-], "'''\n[ { name: 'model-value', type: 'string', default: '—', description: 'v-model 绑定值。' },\n  { name: 'rows', type: 'number', default: '4', description: '初始行数。' },\n  { name: 'label / hint / error', type: 'string', default: '—', description: '同 Input。' },\n  { name: 'disabled / readonly / required', type: 'boolean', default: 'false', description: '状态控制。' } ]\n'''", imports="import { ref } from 'vue'\nconst val = ref('用于承载 ReCloud Studio 生产环境前端网关集群。')\n\n")
+], "'''\n[ { name: 'model-value', type: 'string', default: '—', description: 'v-model 绑定值。' },\n  { name: 'rows', type: 'number', default: '4', description: '初始行数。' },\n  { name: 'label / hint / error', type: 'string', default: '—', description: '同 Input。' },\n  { name: 'disabled / readonly / required', type: 'boolean', default: 'false', description: '状态控制。' } ]\n'''", imports="import { ref } from 'vue'\nconst val = ref('用于承载 Elysola 生产环境前端网关集群。')\n\n")
 
 # ---------------- Select ----------------
 page('select', 'Select 选择器', '基于 Reka UI 的无障碍下拉：键盘导航、类型高亮与品牌色选中标记。', [
@@ -285,7 +285,7 @@ page('toggle', 'Toggle / ToggleGroup', '按压态工具按钮：单个开关与�
         { label: '列表', value: 'list' },
         { label: '拓扑', value: 'topo' }
       ]" />''', '单值互斥，选中项浮起白底。'),
-], "'''\n[ { name: 'model-value (Toggle)', type: 'boolean', default: 'false', description: '按压态。' },\n  { name: 'size', type: \"'sm' | 'md' | 'lg'\", default: 'md', description: '方形按钮尺寸。' },\n  { name: 'model-value (ToggleGroup)', type: 'string', default: '—', description: '选中项 value。' },\n  { name: 'options', type: '{ label, value, icon?, disabled? }[]', default: '—', description: '分组选项。' } ]\n'''", imports="import { ref } from 'vue'\nimport { AlignLeft, AlignCenter, AlignRight, Bold, Italic } from '@recloud/ui/icons'\nconst left = ref(true)\nconst center = ref(false)\nconst right = ref(false)\nconst bold = ref(false)\nconst italic = ref(false)\nconst view = ref('grid')\n\n")
+], "'''\n[ { name: 'model-value (Toggle)', type: 'boolean', default: 'false', description: '按压态。' },\n  { name: 'size', type: \"'sm' | 'md' | 'lg'\", default: 'md', description: '方形按钮尺寸。' },\n  { name: 'model-value (ToggleGroup)', type: 'string', default: '—', description: '选中项 value。' },\n  { name: 'options', type: '{ label, value, icon?, disabled? }[]', default: '—', description: '分组选项。' } ]\n'''", imports="import { ref } from 'vue'\nimport { AlignLeft, AlignCenter, AlignRight, Bold, Italic } from '@elysola/ui/icons'\nconst left = ref(true)\nconst center = ref(false)\nconst right = ref(false)\nconst bold = ref(false)\nconst italic = ref(false)\nconst view = ref('grid')\n\n")
 
 page('label', 'Label 标签', '与表单控件关联的无障碍标签，required 自动追加红色星号。', [
     ex('基础', '''      <div class="flex items-center gap-3 max-w-xs">
@@ -333,7 +333,7 @@ page('empty-state', 'EmptyState 空状态', '空数据页面的引导容器：�
         <template #icon><BrandLogo :size="20" /></template>
         <Button size="sm" variant="outline" color="neutral">查看事件中心</Button>
       </EmptyState>''', 'icon 插槽与默认操作区插槽。'),
-], "'''\n[ { name: 'title', type: 'string', required: true, description: '主标题。' },\n  { name: 'description', type: 'string', default: '—', description: '辅助说明。' },\n  { name: 'icon', type: 'slot', default: '—', description: '顶部图标区。' },\n  { name: 'default', type: 'slot', default: '—', description: '底部操作按钮。' } ]\n'''", imports="import { BrandLogo } from '@recloud/ui/icons'\n\n")
+], "'''\n[ { name: 'title', type: 'string', required: true, description: '主标题。' },\n  { name: 'description', type: 'string', default: '—', description: '辅助说明。' },\n  { name: 'icon', type: 'slot', default: '—', description: '顶部图标区。' },\n  { name: 'default', type: 'slot', default: '—', description: '底部操作按钮。' } ]\n'''", imports="import { BrandLogo } from '@elysola/ui/icons'\n\n")
 
 page('separator', 'Separator 分隔线', '水平与垂直方向分割线，自动适配主题。', [
     ex('方向', '''      <div class="space-y-4 max-w-md">

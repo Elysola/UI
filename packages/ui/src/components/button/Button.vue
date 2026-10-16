@@ -93,7 +93,7 @@ const variantColorClasses = computed(() => {
     if (c === 'success') {
       return 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-xs'
     }
-    // primary (ReCloud Studio signature)
+    // primary (Elysola signature)
     return 'bg-[#2563EB] text-white hover:bg-[#1D4ED8] active:bg-[#1E40AF] shadow-xs'
   }
 

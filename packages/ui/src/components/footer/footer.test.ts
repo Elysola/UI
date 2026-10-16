@@ -13,7 +13,7 @@ describe("Footer component contract", () => {
 
   it("renders configured footer links and keeps the default copyright SSR-safe", () => {
     expect(source).toContain('v-for="link in col.links"');
-    expect(source).toContain("'© ReCloud Studio. All rights reserved.'");
+    expect(source).toContain("'© Elysola. All rights reserved.'");
     expect(source).not.toContain("new Date()");
   });
 

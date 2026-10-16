@@ -18,7 +18,7 @@
           placeholder="输入 API Token"
         />
         <SecretField
-          model-value="ak_live_recloud_7f3d9a2c"
+          model-value="ak_live_elysola_7f3d9a2c"
           label="只读 Access Key"
           readonly
           :revealable="false"
@@ -35,9 +35,9 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { SecretField } from '@recloudstudio/ui'
+import { SecretField } from '@elysola/ui'
 
-const token = ref('sk_live_recloud_4f7d9a2c81e6')
+const token = ref('sk_live_elysola_4f7d9a2c81e6')
 
 const codeExample = `<SecretField
   v-model="token"
@@ -46,7 +46,7 @@ const codeExample = `<SecretField
 />
 
 <SecretField
-  model-value="ak_live_recloud_7f3d9a2c"
+  model-value="ak_live_elysola_7f3d9a2c"
   label="只读 Access Key"
   readonly
   :revealable="false"

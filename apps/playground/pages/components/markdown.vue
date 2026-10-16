@@ -2,12 +2,12 @@
   <div class="space-y-10">
     <PageHeader
       title="Markdown 渲染系统"
-      description="基于 unified/remark 与 ReCloud UI 内容原语的受控 Markdown/GFM 渲染系统，内置锚点标题、Shiki 代码高亮、表格、任务列表以及 :::info / :::steps / :::code-group 等文档扩展指令。"
+      description="基于 unified/remark 与 Elysola UI 内容原语的受控 Markdown/GFM 渲染系统，内置锚点标题、Shiki 代码高亮、表格、任务列表以及 :::info / :::steps / :::code-group 等文档扩展指令。"
     />
 
     <ComponentExample
       title="全功能示例文档"
-      description="直接将 Markdown 字符串渲染为 ReCloud 设计系统的富文本、代码块与扩展容器，同时支持目录（TOC）联动。"
+      description="直接将 Markdown 字符串渲染为 Elysola 设计系统的富文本、代码块与扩展容器，同时支持目录（TOC）联动。"
       :code="sampleMarkdown"
     >
       <div class="grid grid-cols-1 gap-8 lg:grid-cols-4">
@@ -41,13 +41,13 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { MarkdownRenderer, type MarkdownHeading } from '@recloudstudio/ui/markdown'
+import { MarkdownRenderer, type MarkdownHeading } from '@elysola/ui/markdown'
 
 const headings = ref<MarkdownHeading[]>([])
 
-const sampleMarkdown = `# 快速上手 ReCloud UI
+const sampleMarkdown = `# 快速上手 Elysola UI
 
-ReCloud UI 提供面向开发者控制台与文档系统的全套高保真组件。
+Elysola UI 提供面向开发者控制台与文档系统的全套高保真组件。
 
 ## 安装指南
 
@@ -56,15 +56,15 @@ ReCloud UI 提供面向开发者控制台与文档系统的全套高保真组件
 :::code-group
 
 \`\`\`bash [bun]
-bun add @recloudstudio/ui
+bun add @elysola/ui
 \`\`\`
 
 \`\`\`bash [pnpm]
-pnpm add @recloudstudio/ui
+pnpm add @elysola/ui
 \`\`\`
 
 \`\`\`bash [npm]
-npm install @recloudstudio/ui
+npm install @elysola/ui
 \`\`\`
 
 :::
@@ -84,7 +84,7 @@ npm install @recloudstudio/ui
 :::
 
 :::step{title="导入样式"}
-如果未使用模块注入，请手动在入口引入 \`@recloudstudio/ui/style.css\`。
+如果未使用模块注入，请手动在入口引入 \`@elysola/ui/style.css\`。
 :::
 
 :::step{title="启动开发服务器"}
@@ -95,7 +95,7 @@ npm install @recloudstudio/ui
 
 ## 特性对比
 
-| 特性 | 普通 Markdown | ReCloud Markdown 系统 |
+| 特性 | 普通 Markdown | Elysola Markdown 系统 |
 | :--- | :---: | ---: |
 | 标题锚点 | 否 | 是（支持一键复制） |
 | 代码高亮 | 纯文本/基础样式 | Shiki 进程级多语言高亮 |
@@ -104,7 +104,7 @@ npm install @recloudstudio/ui
 
 const unsafeSample = `### 安全测试
 
-- [正常链接（新窗口打开）](https://worldexecute.me)
+- [正常链接（新窗口打开）](https://elysola.org)
 - [被过滤的恶意脚本链接](javascript:alert('XSS'))
 - 内联代码如 \`const safe = true\` 正确安全呈现。
 `

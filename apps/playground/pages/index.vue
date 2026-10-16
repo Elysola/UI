@@ -10,10 +10,10 @@
           <Badge variant="outline" color="neutral" size="xs">Nuxt 4 · Vue 3 · Tailwind v4</Badge>
         </div>
         <h1 class="text-4xl sm:text-5xl font-bold tracking-tight text-slate-950 dark:text-white max-w-xl leading-[1.1]">
-          为 ReCloud Studio 控制台与文档门户而生的组件库
+          为 Elysola 控制台与文档门户而生的组件库
         </h1>
         <p class="text-base text-slate-600 dark:text-slate-300 leading-7 max-w-xl">
-          {{ componentCount }} 个工业级 Vue 3 组件，覆盖控制台、文档站与营销门户场景；基于 Reka UI 无障碍底层，严格遵循 ReCloud Studio 品牌设计规范。
+          {{ componentCount }} 个工业级 Vue 3 组件，覆盖控制台、文档站与营销门户场景；基于 Reka UI 无障碍底层，严格遵循 Elysola 品牌设计规范。
         </p>
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <NuxtLink to="/components/button">
@@ -65,7 +65,7 @@
 </template>
 
 <script setup lang="ts">
-import { BrandLogo } from '@recloudstudio/ui/icons'
+import { BrandLogo } from '@elysola/ui/icons'
 import { docGroups, docPath } from '~/utils/catalog'
 
 const componentCount = docGroups
@@ -75,20 +75,20 @@ const componentCount = docGroups
 
 const installNuxt = `// nuxt.config.ts
 export default defineNuxtConfig({
-  modules: [['@recloudstudio/ui/nuxt', { prefix: '' }]],
-  css: ['@recloudstudio/ui/style.css']
+  modules: [['@elysola/ui/nuxt', { prefix: '' }]],
+  css: ['@elysola/ui/style.css']
 })
 
 // 任意 .vue 中直接使用，无需 import
 ;<Button variant="solid">部署集群</Button>`
 
 const installVue = `# 安装
-bun add @recloudstudio/ui
+bun add @elysola/ui
 
 // main.ts
-import '@recloudstudio/ui/style.css'
+import '@elysola/ui/style.css'
 
 // 组件与图标按需导入
-import { Button, useToast } from '@recloudstudio/ui'
-import { Cloud } from '@recloudstudio/ui/icons'`
+import { Button, useToast } from '@elysola/ui'
+import { Cloud } from '@elysola/ui/icons'`
 </script>

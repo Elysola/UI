@@ -6,7 +6,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl">
         <div class="md:col-span-2 space-y-6 rounded-xl border border-slate-200/80 p-6 dark:border-slate-800" id="toc-demo-content">
           <AnchorHeading as="h2" id="demo-intro">1. 系统介绍</AnchorHeading>
-          <p class="text-sm text-slate-600 dark:text-slate-400">ReCloud UI 是一套专注于开发运维控制台与内部工具的现代化组件库。</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400">Elysola UI 是一套专注于开发运维控制台与内部工具的现代化组件库。</p>
 
           <AnchorHeading as="h3" id="demo-features">核心特性</AnchorHeading>
           <p class="text-sm text-slate-600 dark:text-slate-400">提供无障碍基础底座与高度定制的设计令牌系统。</p>

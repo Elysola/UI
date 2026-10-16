@@ -141,8 +141,8 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import { Box, Boxes, HardDrive, Server } from '@recloudstudio/ui/icons'
-import type { TreeDropEvent, TreeHighlightVariant, TreeNode } from '@recloudstudio/ui'
+import { Box, Boxes, HardDrive, Server } from '@elysola/ui/icons'
+import type { TreeDropEvent, TreeHighlightVariant, TreeNode } from '@elysola/ui'
 
 const highlightVariants: TreeHighlightVariant[] = ['subtle', 'solid', 'bar']
 const activeVariant = ref<TreeHighlightVariant>('subtle')
@@ -265,7 +265,7 @@ function onDrop(event: TreeDropEvent) {
 const permissions = [
   {
     id: 'project',
-    label: 'recloud-console',
+    label: 'elysola-console',
     children: [
       {
         id: 'production',

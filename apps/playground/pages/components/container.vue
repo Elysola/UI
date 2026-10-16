@@ -45,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-import { Container } from '@recloudstudio/ui'
+import { Container } from '@elysola/ui'
 
 const rcCode0 = `<Container size="sm">Small Container</Container>
 <Container size="md">Medium Container</Container>

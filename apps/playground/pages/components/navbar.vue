@@ -5,7 +5,7 @@
     <ComponentExample title="基础顶栏" description="集成品牌、徽标链接、操作按钮及移动端抽屉。" :code="codeBasic">
       <div class="overflow-hidden rounded-xl border border-slate-200/80 bg-slate-50/50 dark:border-slate-800 dark:bg-slate-900/30">
         <Navbar
-          brand-title="ReCloud"
+          brand-title="Elysola"
           :links="navLinks"
           :sticky="false"
         >
@@ -31,7 +31,7 @@ const navLinks = [
 ]
 
 const codeBasic = `<Navbar
-  brand-title="ReCloud"
+  brand-title="Elysola"
   :links="[
     { label: '功能特性', href: '#features' },
     { label: '组件文档', to: '/components/button' },

@@ -63,7 +63,7 @@
 </template>
 
 <script setup lang="ts">
-import { Section } from '@recloudstudio/ui'
+import { Section } from '@elysola/ui'
 
 const rcCode0 = `<Section
   title="核心能力一览"

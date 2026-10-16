@@ -57,7 +57,7 @@
       <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[color:var(--border)]/80 pt-8 sm:flex-row">
         <p class="text-xs text-[color:var(--muted-foreground)]">
           <slot name="copyright">
-            {{ copyright || '© ReCloud Studio. All rights reserved.' }}
+            {{ copyright || '© Elysola. All rights reserved.' }}
           </slot>
         </p>
 

@@ -85,7 +85,7 @@ page('toolbar', 'Toolbar 工具条', '编辑器式按钮组：role=toolbar、方
         </Toolbar>
         <VisuallyHidden>仅供屏幕阅读器的工具条说明</VisuallyHidden>
       </div>''', 'ToolbarButton 包裹原生 button，ToolbarSeparator 自动方向感知。'),
-], "'''\n[ { name: 'Toolbar orientation', type: \"'horizontal' | 'vertical'\", default: 'horizontal', description: '排列方向。' },\n  { name: 'ToolbarButton size', type: \"'sm' | 'md'\", default: 'md', description: '28 / 36px 方形按钮。' },\n  { name: 'ToolbarButton disabled', type: 'boolean', default: 'false', description: '禁用并移出焦点循环。' },\n  { name: 'ToolbarSeparator', type: 'component', default: '—', description: '方向自适应分隔线。' } ]\n'''", imports="import { Bold } from '@recloud/ui/icons'\n\n")
+], "'''\n[ { name: 'Toolbar orientation', type: \"'horizontal' | 'vertical'\", default: 'horizontal', description: '排列方向。' },\n  { name: 'ToolbarButton size', type: \"'sm' | 'md'\", default: 'md', description: '28 / 36px 方形按钮。' },\n  { name: 'ToolbarButton disabled', type: 'boolean', default: 'false', description: '禁用并移出焦点循环。' },\n  { name: 'ToolbarSeparator', type: 'component', default: '—', description: '方向自适应分隔线。' } ]\n'''", imports="import { Bold } from '@elysola/ui/icons'\n\n")
 
 page('visually-hidden', 'VisuallyHidden 隐藏文本', '视觉隐藏但屏幕阅读器可读的辅助文本。', [
     ex('用法', '''      <div class="flex items-center gap-3">
@@ -156,7 +156,7 @@ page('dropdown-menu', 'DropdownMenu 下拉菜单', '操作菜单：图标、快�
           <Button variant="outline" color="neutral">选项菜单</Button>
         </template>
       </DropdownMenu>''', 'items 数组声明式定义，separator 项仅渲染分隔线。'),
-], "'''\n[ { name: 'items', type: '{ label, icon?, disabled?, destructive?, separator?, onSelect? }[]', default: '—', description: '菜单项。' },\n  { name: 'side-offset', type: 'number', default: '4', description: '浮层偏移。' },\n  { name: 'trigger', type: 'slot', default: '—', description: '触发元素。' } ]\n'''", imports="import { useToast } from '@recloud/ui'\nconst { toast } = useToast()\n\n")
+], "'''\n[ { name: 'items', type: '{ label, icon?, disabled?, destructive?, separator?, onSelect? }[]', default: '—', description: '菜单项。' },\n  { name: 'side-offset', type: 'number', default: '4', description: '浮层偏移。' },\n  { name: 'trigger', type: 'slot', default: '—', description: '触发元素。' } ]\n'''", imports="import { useToast } from '@elysola/ui'\nconst { toast } = useToast()\n\n")
 
 page('context-menu', 'ContextMenu 右键菜单', '在指定区域右键唤起的上下文操作菜单，与 DropdownMenu 共享 item 协议。', [
     ex('拓扑区域右键', '''      <ContextMenu :items="[
@@ -169,7 +169,7 @@ page('context-menu', 'ContextMenu 右键菜单', '在指定区域右键唤起的
           在此区域点击右键
         </div>
       </ContextMenu>''', '默认插槽即右键触发区。'),
-], "'''\n[ { name: 'items', type: '{ label, icon?, disabled?, destructive?, separator?, onSelect? }[]', default: '—', description: '菜单项。' },\n  { name: 'default', type: 'slot', default: '—', description: '右键触发区域。' } ]\n'''", imports="import { useToast } from '@recloud/ui'\nconst { toast } = useToast()\n\n")
+], "'''\n[ { name: 'items', type: '{ label, icon?, disabled?, destructive?, separator?, onSelect? }[]', default: '—', description: '菜单项。' },\n  { name: 'default', type: 'slot', default: '—', description: '右键触发区域。' } ]\n'''", imports="import { useToast } from '@elysola/ui'\nconst { toast } = useToast()\n\n")
 
 # ---------------- Tooltip / Popover / HoverCard ----------------
 page('tooltip', 'Tooltip 文字提示', '悬停即时提示，自动避开视口边缘。', [
@@ -203,7 +203,7 @@ page('hover-card', 'HoverCard 悬停卡片', '悬停预览卡片：人员信息�
           <div class="flex items-center gap-2.5">
             <Avatar fallback="RS" size="sm" />
             <div>
-              <p class="text-sm font-semibold text-slate-900 dark:text-white">ReCloud Studio</p>
+              <p class="text-sm font-semibold text-slate-900 dark:text-white">Elysola</p>
               <p class="text-xs text-slate-500">边缘云平台 · 2026</p>
             </div>
           </div>
@@ -220,7 +220,7 @@ page('toast', 'Toast 吐司提示', '全局操作反馈队列：四类语义样�
         <Button variant="soft" color="warning" @click="fire('检测到配置预警', 'warning')">Warning</Button>
         <Button variant="soft" color="error" @click="fire('实例终止失败', 'destructive')">Destructive</Button>
       </div>''', 'toast(options) 由 useToast 提供，需在应用根部挂载 ToastProvider。'),
-], "'''\n[ { name: 'ToastProvider', type: 'component', default: '—', description: '队列容器（挂一次即可）。' },\n  { name: 'useToast()', type: 'composable', default: '—', description: '返回 { toast, dismiss }。' },\n  { name: 'options.title / description', type: 'string', default: '—', description: '标题与说明。' },\n  { name: 'options.variant', type: \"'info' | 'success' | 'warning' | 'destructive'\", default: 'info', description: '语义样式。' },\n  { name: 'options.duration', type: 'number', default: '4500', description: '自动关闭毫秒数。' } ]\n'''", imports="import { useToast } from '@recloud/ui'\nconst { toast } = useToast()\nfunction fire(title: string, variant: 'info' | 'success' | 'warning' | 'destructive' = 'info') {\n  toast({ title, description: `触发于 ${new Date().toLocaleTimeString()}`, variant })\n}\n\n")
+], "'''\n[ { name: 'ToastProvider', type: 'component', default: '—', description: '队列容器（挂一次即可）。' },\n  { name: 'useToast()', type: 'composable', default: '—', description: '返回 { toast, dismiss }。' },\n  { name: 'options.title / description', type: 'string', default: '—', description: '标题与说明。' },\n  { name: 'options.variant', type: \"'info' | 'success' | 'warning' | 'destructive'\", default: 'info', description: '语义样式。' },\n  { name: 'options.duration', type: 'number', default: '4500', description: '自动关闭毫秒数。' } ]\n'''", imports="import { useToast } from '@elysola/ui'\nconst { toast } = useToast()\nfunction fire(title: string, variant: 'info' | 'success' | 'warning' | 'destructive' = 'info') {\n  toast({ title, description: `触发于 ${new Date().toLocaleTimeString()}`, variant })\n}\n\n")
 
 # ---------------- ScrollArea / AspectRatio / Breadcrumb ----------------
 page('scroll-area', 'ScrollArea 滚动区', '自定义纤细滚动条的受限视口，深浅色自动适配。', [

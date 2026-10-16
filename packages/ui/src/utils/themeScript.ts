@@ -5,12 +5,12 @@ import type { ThemePreferences } from "../composables/useTheme";
  * Nuxt users receive it automatically through the module when `injectTheme` is enabled.
  */
 export function createThemeInitScript(
-  storageKey = "recloud-theme",
+  storageKey = "elysola-theme",
   defaults: Partial<ThemePreferences> = {},
 ): string {
   const fallback = JSON.stringify({
     mode: "system",
-    palette: "recloud",
+    palette: "elysola",
     density: "comfortable",
     radius: "md",
     shadow: "sm",

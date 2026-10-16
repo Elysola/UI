@@ -14,7 +14,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-const val = ref('用于承载 ReCloud Studio 生产环境前端网关集群。')
+const val = ref('用于承载 Elysola 生产环境前端网关集群。')
 
 const rcCode0 = `<Textarea v-model="val" label="服务注释" placeholder="补充集群用途、负责人与回滚方案…" hint="最多 500 字" :rows="4" />`
 

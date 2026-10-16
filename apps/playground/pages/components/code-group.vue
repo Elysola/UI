@@ -25,10 +25,10 @@ import { ref } from 'vue'
 const activePm = ref('bun')
 
 const pmCommands: Record<string, string> = {
-  bun: 'bun add @recloudstudio/ui',
-  pnpm: 'pnpm add @recloudstudio/ui',
-  npm: 'npm install @recloudstudio/ui',
-  yarn: 'yarn add @recloudstudio/ui'
+  bun: 'bun add @elysola/ui',
+  pnpm: 'pnpm add @elysola/ui',
+  npm: 'npm install @elysola/ui',
+  yarn: 'yarn add @elysola/ui'
 }
 
 const codeBasic = `<CodeGroup v-model="activePm" :tabs="['bun', 'pnpm', 'npm', 'yarn']">

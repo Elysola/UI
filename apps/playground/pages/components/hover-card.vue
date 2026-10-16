@@ -11,7 +11,7 @@
           <div class="flex items-center gap-2.5">
             <Avatar fallback="RS" size="sm" />
             <div>
-              <p class="text-sm font-semibold text-slate-900 dark:text-white">ReCloud Studio</p>
+              <p class="text-sm font-semibold text-slate-900 dark:text-white">Elysola</p>
               <p class="text-xs text-slate-500">边缘云平台 · 2026</p>
             </div>
           </div>
@@ -35,7 +35,7 @@ const rcCode0 = `<HoverCard>
     <div class="flex items-center gap-2.5">
       <Avatar fallback="RS" size="sm" />
       <div>
-        <p class="text-sm font-semibold text-slate-900 dark:text-white">ReCloud Studio</p>
+        <p class="text-sm font-semibold text-slate-900 dark:text-white">Elysola</p>
         <p class="text-xs text-slate-500">边缘云平台 · 2026</p>
       </div>
     </div>

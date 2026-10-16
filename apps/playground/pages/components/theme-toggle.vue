@@ -45,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-import { ThemeToggle } from '@recloudstudio/ui'
+import { ThemeToggle } from '@elysola/ui'
 
 const rcCode0 = `<ThemeToggle size="sm" />
 <ThemeToggle size="md" />

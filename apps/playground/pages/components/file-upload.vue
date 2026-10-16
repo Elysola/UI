@@ -19,7 +19,7 @@
 
 <script setup lang="ts">
 import { ref } from 'vue'
-import type { FileUploadHandler, FileUploadItem } from '@recloudstudio/ui'
+import type { FileUploadHandler, FileUploadItem } from '@elysola/ui'
 
 const lastRejection = ref('')
 const configFiles = ref<FileUploadItem[]>([])

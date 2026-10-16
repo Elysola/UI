@@ -9,15 +9,15 @@ Read `docs/README.md` inside that installed package first, then read the relevan
 This block is written and re-added by `turbo` before repository-scoped commands when an AI agent is detected. In the Turborepo source repository, its template is defined in `crates/turborepo-cli/src/cli/agent_guidance.rs`. Removing the managed block while updates are enabled means a later qualifying invocation will add it again. Set `"agentGuidance": false` in the root `turbo.json` or `turbo.jsonc` to opt out; this does not remove an existing block. Keep the block committed with your work to avoid an uncommitted change on the next agent invocation.
 <!-- END:turborepo-agent-rules -->
 
-## ReCloud UI Agent Guide
+## Elysola UI Agent Guide
 
 ## External Engineering Standards
 
 The following standards are mandatory when their subject applies to the task:
 
-- [Git workflow](https://docs.worldexecute.me/development/git/)
-- [TypeScript style](https://docs.worldexecute.me/development/ts-style/)
-- [Markdown style](https://docs.worldexecute.me/development/markdown/)
+- [Git workflow](https://docs.elysola.org/development/git/)
+- [TypeScript style](https://docs.elysola.org/development/ts-style/)
+- [Markdown style](https://docs.elysola.org/development/markdown/)
 
 Read only the standard required for the current work; do not preload all three to conserve context.
 
@@ -37,7 +37,7 @@ Read only the standard required for the current work; do not preload all three t
 - Use Bun 1.4.2. This is a Bun workspace: the publishable Vue 3 library is `packages/ui`; `apps/playground` is the Nuxt 4 documentation and integration app.
 - Library exports live in `packages/ui/src/index.ts`. When adding a component, add its barrel export there and a Playground page plus `apps/playground/utils/catalog.ts` entry.
 - The Nuxt module is `packages/ui/src/nuxt/index.ts`; its default auto-import prefix is `Re` (for example, `ReTagInput`). Keep the direct library export unprefixed.
-- Consumers import compiled styles from `@recloudstudio/ui/style.css`; retain the library CSS build step when changing component styles.
+- Consumers import compiled styles from `@elysola/ui/style.css`; retain the library CSS build step when changing component styles.
 
 ## Verification
 
@@ -82,7 +82,7 @@ Record the commands and their passing results in the handoff, PR, or final statu
 
 ## Changesets
 
-- Every consumer-visible `@recloudstudio/ui` change requires a Changeset in `.changeset/`; docs-only, tests-only, tooling-only, and behavior-neutral refactors do not.
+- Every consumer-visible `@elysola/ui` change requires a Changeset in `.changeset/`; docs-only, tests-only, tooling-only, and behavior-neutral refactors do not.
 - Read package names from `package.json`; never list private apps or invent package names.
 - Choose the smallest valid bump: `patch` for compatible fixes, `minor` for compatible public features/options/exports, and `major` only for consumer-breaking API or behavior changes.
 - Write one or two concise English release-note sentences focused on consumer impact. Do not edit package versions, generated changelogs, or `.changeset/config.json` unless explicitly asked.
@@ -90,7 +90,7 @@ Record the commands and their passing results in the handoff, PR, or final statu
 
   ```md
   ---
-  "@recloudstudio/ui": minor
+  "@elysola/ui": minor
   ---
 
   Add configurable theme preferences and hydration-safe initialization.
@@ -99,7 +99,7 @@ Record the commands and their passing results in the handoff, PR, or final statu
 ## Releases
 
 - Develop on `dev`; merge `dev` into `main` only for a planned release. Do not commit feature work directly to `main`, except an urgent production fix.
-- Every user-facing change on `dev` needs a Changeset (`bun run changeset`). Do not manually change `@recloudstudio/ui`'s version during feature work.
+- Every user-facing change on `dev` needs a Changeset (`bun run changeset`). Do not manually change `@elysola/ui`'s version during feature work.
 - Write commit messages and Changeset summaries in English, even when the conversation or UI copy is in another language. Commit subjects use Conventional Commits (`feat: ...`, `fix: ...`, `chore: ...`) in the imperative mood; Changeset summaries are one or two English sentences, because they become the published `CHANGELOG.md`.
 - An urgent fix may be committed directly to `main`; add a patch Changeset so the release workflow creates the required patch-version PR.
 - A push to `main` creates the Changesets version PR. Merge that PR, then create and push `v<packages/ui/package.json version>` to publish to npm and GitHub Packages. The tag must exactly match the manifest version.

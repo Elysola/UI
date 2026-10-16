@@ -1,7 +1,7 @@
 <template>
   <div
     :class="[
-      'recloud-markdown leading-relaxed text-slate-800 dark:text-slate-200 selection:bg-[#2563EB]/15 dark:selection:bg-[#70ACFE]/20',
+      'elysola-markdown leading-relaxed text-slate-800 dark:text-slate-200 selection:bg-[#2563EB]/15 dark:selection:bg-[#70ACFE]/20',
       props.class
     ]"
   >
