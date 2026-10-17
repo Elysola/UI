@@ -1,4 +1,31 @@
-# @recloudstudio/ui
+# @elysola/ui
+
+## 0.5.0
+
+### Minor Changes
+
+- 7f4ff27: Add the ApiReference component for documenting props, events, slots, and exposed methods.
+- cd84880: Add the CopySnippet component for command-line snippets with package manager tabs, prefixes, and copy interaction.
+- 534377c: Add the FeedbackBar component for document editing, issue reporting, sharing, and reader feedback.
+- 055bccd: Add the LogViewer component for console terminal logs with search filtering, line numbers, and tail following.
+- 9df0b12: Add the MetricCard component for displaying key performance indicators, delta trends, units, and loading states in console dashboards.
+- 816cb52: Add the SecretField component for masked credentials with reveal and secure copy actions.
+- 97a7cc2: Add the StatusBadge component for semantic console status indicators with presets, tones, and pulse states.
+- 9cc3846: Add density mode support (compact, default, relaxed) to DataTable for high-density console views.
+- 9195fc7: **Breaking:** ReCloud Studio is now Elysola. The package moves from `@recloudstudio/ui` to `@elysola/ui`.
+
+  Migration:
+
+  - Replace `@recloudstudio/ui` imports and dependencies with `@elysola/ui`.
+  - Rename the Nuxt module config key `recloudUI` to `elysolaUI`.
+  - Rename `Recloud*` components to `Elysola*` (for example `RecloudButton` → `ElysolaButton`).
+  - Rename `recloud-*` CSS classes, custom properties and theme tokens to `elysola-*`.
+
+### Patch Changes
+
+- 8cafafe: Align Card, Callout, and Banner container styles with semantic theme tokens.
+- fab30b6: Align Checkbox and DataTable styles with semantic theme tokens for background, border, focus rings, hover, and selection states.
+- 7293db6: Expose semantic theme color tokens and use them in the Input component for consistent palette-aware styling.
 
 ## 0.4.0
 
