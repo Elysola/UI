@@ -1,7 +1,10 @@
 import { defineConfig } from "vite";
 import vue from "@vitejs/plugin-vue";
 import dts from "vite-plugin-dts";
+import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
+
+const sourceRoot = fileURLToPath(new URL("./src", import.meta.url));
 
 export default defineConfig({
   plugins: [
@@ -14,10 +17,10 @@ export default defineConfig({
   build: {
     lib: {
       entry: {
-        index: resolve(__dirname, "src/index.ts"),
-        "icons/index": resolve(__dirname, "src/icons/index.ts"),
-        "markdown/index": resolve(__dirname, "src/markdown/index.ts"),
-        "nuxt/index": resolve(__dirname, "src/nuxt/index.ts"),
+        index: resolve(sourceRoot, "index.ts"),
+        "icons/index": resolve(sourceRoot, "icons/index.ts"),
+        "markdown/index": resolve(sourceRoot, "markdown/index.ts"),
+        "nuxt/index": resolve(sourceRoot, "nuxt/index.ts"),
       },
       formats: ["es"],
     },
@@ -47,7 +50,7 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@": resolve(__dirname, "src"),
+      "@": sourceRoot,
     },
   },
 });
