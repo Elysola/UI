@@ -23,6 +23,21 @@ test.describe("high-interaction component accessibility", () => {
     await expect(trigger).toBeFocused();
   });
 
+  test("sheet closes with Escape and restores focus", async ({ page }) => {
+    await page.goto("/components/sheet");
+    await expect(page.getByRole("heading", { name: "Sheet 抽屉面板" })).toBeVisible();
+    const trigger = page.getByRole("button", { name: "查看实例详情" });
+
+    await trigger.focus();
+    await trigger.click();
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await scanAccessibility(page);
+
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("dialog")).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+
   test("command palette supports keyboard navigation", async ({ page }) => {
     await page.goto("/components/command-palette");
     await expect(page.getByRole("heading", { name: "CommandPalette 命令面板" })).toBeVisible();
@@ -35,6 +50,57 @@ test.describe("high-interaction component accessibility", () => {
     await page.getByRole("combobox").press("ArrowDown");
     await page.getByRole("combobox").press("Enter");
     await expect(page.getByText("最近选择：")).toContainText("管理 Webhooks");
+  });
+
+  test("combobox selects an option with the keyboard", async ({ page }) => {
+    await page.goto("/components/combobox");
+    await expect(page.getByRole("heading", { name: "Combobox 组合框" })).toBeVisible();
+    const combobox = page.getByRole("combobox", { name: "边缘节点" });
+
+    await combobox.focus();
+    await combobox.press("ArrowDown");
+    await expect(page.getByRole("option", { name: "nrt-edge-02" })).toBeVisible();
+    await scanAccessibility(page);
+
+    await combobox.press("Enter");
+    await expect(page.getByText("当前值：")).toContainText("nrt-edge-02");
+  });
+
+  test("multi-select removes an item and announces its selected state", async ({ page }) => {
+    await page.goto("/components/multi-select");
+    await expect(page.getByRole("heading", { name: "MultiSelect 多选" })).toBeVisible();
+    const combobox = page.getByRole("combobox", { name: "部署区域" });
+
+    await combobox.focus();
+    await combobox.press("ArrowDown");
+    await expect(page.getByRole("option", { name: /德国法兰克福/ })).toBeVisible();
+    await scanAccessibility(page);
+
+    await page.getByRole("button", { name: "移除中国香港 · HKG" }).click();
+    await expect(page.getByText("已选择：")).toContainText("nrt");
+    await expect(page.getByText("已选择：")).not.toContainText("hkg");
+  });
+
+  test("resizable panel responds to keyboard sizing", async ({ page }) => {
+    await page.goto("/components/resizable-panel");
+    await expect(page.getByRole("heading", { name: "ResizablePanel 可调面板" })).toBeVisible();
+    const separator = page.getByRole("separator", { name: "调整面板大小" });
+
+    await separator.focus();
+    await scanAccessibility(page);
+    await separator.press("ArrowRight");
+    await expect(page.getByText("左侧宽度：256px")).toBeVisible();
+    await separator.press("Home");
+    await expect(page.getByText("左侧宽度：160px")).toBeVisible();
+  });
+
+  test("toast exposes status feedback", async ({ page }) => {
+    await page.goto("/components/toast");
+    await expect(page.getByRole("heading", { name: "Toast 吐司提示" })).toBeVisible();
+
+    await page.getByRole("button", { name: "Success" }).click();
+    await expect(page.getByRole("status")).toContainText("操作已成功执行");
+    await scanAccessibility(page);
   });
 
   test("file upload can open its picker with the keyboard", async ({ page }) => {
