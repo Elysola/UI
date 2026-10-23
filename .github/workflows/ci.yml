@@ -22,3 +22,5 @@ jobs:
       - run: git diff --check
       - run: bun run ci
       - run: bun run --cwd apps/playground generate
+      - run: bunx playwright install --with-deps chromium
+      - run: bun run test:e2e
