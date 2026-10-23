@@ -52,14 +52,14 @@ const { toasts, dismiss } = useToast()
 function getVariantClasses(variant: ToastOptions['variant']) {
   switch (variant) {
     case 'success':
-      return 'bg-emerald-50/95 dark:bg-emerald-950/90 ring-emerald-200 dark:ring-emerald-800 text-emerald-900 dark:text-emerald-100'
+      return 'bg-success/10 text-foreground ring-success/30'
     case 'warning':
-      return 'bg-amber-50/95 dark:bg-amber-950/90 ring-amber-200 dark:ring-amber-800 text-amber-900 dark:text-amber-100'
+      return 'bg-warning/10 text-foreground ring-warning/30'
     case 'destructive':
-      return 'bg-red-50/95 dark:bg-red-950/90 ring-red-200 dark:ring-red-800 text-red-900 dark:text-red-100'
+      return 'bg-destructive/10 text-foreground ring-destructive/30'
     case 'info':
     default:
-      return 'bg-blue-50/95 dark:bg-blue-950/90 ring-blue-200 dark:ring-blue-800 text-blue-900 dark:text-blue-100'
+      return 'bg-info/10 text-foreground ring-info/30'
   }
 }
 </script>

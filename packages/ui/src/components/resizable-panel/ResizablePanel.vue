@@ -9,11 +9,11 @@
       :aria-valuemax="effectiveMax"
       :aria-valuenow="panelSize"
       tabindex="0"
-      :class="cn('group relative z-10 shrink-0 touch-none bg-slate-200 transition-colors hover:bg-[#2563EB] focus-visible:bg-[#2563EB] focus-visible:outline-none dark:bg-slate-800 dark:hover:bg-[#70ACFE] dark:focus-visible:bg-[#70ACFE]', props.orientation === 'horizontal' ? 'w-px cursor-col-resize' : 'h-px cursor-row-resize')"
+      :class="cn('group relative z-10 shrink-0 touch-none bg-border transition-colors hover:bg-primary focus-visible:bg-primary focus-visible:outline-none', props.orientation === 'horizontal' ? 'w-px cursor-col-resize' : 'h-px cursor-row-resize')"
       @pointerdown="startResize"
       @keydown="onKeydown"
     >
-      <span :class="cn('absolute rounded-full bg-slate-400 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 dark:bg-slate-500', props.orientation === 'horizontal' ? 'inset-y-0 -left-0.5 w-1' : 'inset-x-0 -top-0.5 h-1')" />
+      <span :class="cn('absolute rounded-full bg-muted-foreground opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100', props.orientation === 'horizontal' ? 'inset-y-0 -left-0.5 w-1' : 'inset-x-0 -top-0.5 h-1')" />
     </div>
     <section class="min-h-0 min-w-0 grow overflow-auto"><slot name="second" /></section>
   </div>
