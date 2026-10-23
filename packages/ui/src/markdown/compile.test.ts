@@ -134,8 +134,6 @@ pnpm add @elysola/ui
 `;
 
     const doc = compileMarkdown(md);
-    expect(doc.links).toEqual([
-      { href: "https://elysola.org", title: undefined, external: true },
-    ]);
+    expect(doc.links).toEqual([{ href: "https://elysola.org", title: undefined, external: true }]);
   });
 });

@@ -17,4 +17,8 @@ jobs:
         with:
           bun-version: "1.4.2"
       - run: bun install --frozen-lockfile
+      - run: bun run format
+      - run: git diff --exit-code
+      - run: git diff --check
       - run: bun run ci
+      - run: bun run --cwd apps/playground generate
