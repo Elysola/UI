@@ -7,8 +7,8 @@
       <p v-if="lastRejection" class="text-xs text-red-600 dark:text-red-400">{{ lastRejection }}</p>
     </ComponentExample>
 
-    <ComponentExample title="配置文件校验" description="不传 upload 时，组件作为文件选择与校验控件使用；通过 change 获取当前文件项。" :code="rcCode1">
-      <FileUpload accept=".json,.yaml,.yml" :multiple="false" :max-size="256 * 1024" @change="configFiles = $event" />
+    <ComponentExample title="受控配置文件校验" description="通过 v-model 由父组件持有文件列表；不传 upload 时，组件作为文件选择与校验控件使用。" :code="rcCode1">
+      <FileUpload v-model="configFiles" accept=".json,.yaml,.yml" :multiple="false" :max-size="256 * 1024" />
       <p v-if="configFiles.length && configFiles[0]" class="text-xs text-slate-500 dark:text-slate-400">已选择 {{ configFiles[0].file.name }}</p>
     </ComponentExample>
 
@@ -43,17 +43,18 @@ const rcCode0 = `<FileUpload
 />`
 
 const rcCode1 = `<FileUpload
+  v-model="configFiles"
   accept=".json,.yaml,.yml"
   :multiple="false"
   :max-size="256 * 1024"
-  @change="configFiles = $event"
 />`
 
 const apiRows = [
+  { name: 'modelValue / defaultItems', type: 'FileUploadItem[]', default: '— / []', description: '通过 v-model 受控文件列表，或使用 defaultItems 提供非受控初始值。' },
   { name: 'accept / multiple', type: 'string / boolean', default: "'' / true", description: '原生 accept 规则和多文件选择开关。' },
   { name: 'maxSize / maxFiles', type: 'number', default: '—', description: '单文件字节上限与最多文件数。' },
   { name: 'upload', type: 'FileUploadHandler', default: '—', description: '异步上传处理器，接收 file、signal 和 setProgress。传入后自动上传。' },
-  { name: 'change / reject', type: 'event', default: '—', description: '当前文件列表变化，或某个文件未通过校验。' },
+  { name: 'update:modelValue / change / reject', type: 'event', default: '—', description: '受控文件列表更新、当前文件列表变化，或某个文件未通过校验。' },
   { name: 'upload / success / error / cancel', type: 'event', default: '—', description: '文件上传生命周期事件。' },
   { name: 'label', type: 'string', default: "'上传文件'", description: '拖放区域的无障碍标签。' }
 ]
