@@ -35,7 +35,7 @@
           <span class="text-xs text-slate-500">内联 SVG</span>
         </div>
         <div class="flex flex-col items-center gap-2">
-          <Icon icon="/icon.svg" size="1.25rem" />
+          <Icon icon="/icon-small.svg" size="1.25rem" />
           <span class="text-xs text-slate-500">图片/SVG 文件路径</span>
         </div>
       </div>
@@ -178,7 +178,7 @@ const sourcesCode = `<template>
     <Icon :icon="svgSnippet" class="text-purple-500 text-xl" />
 
     <!-- 5. 图像路径或网络资源 -->
-    <Icon icon="/icon.svg" size="1.25rem" />
+    <Icon icon="/icon-small.svg" size="1.25rem" />
   </div>
 </template>`
 

@@ -1,10 +1,12 @@
 <template>
-  <div :class="['inline-flex items-center gap-3 select-none', className]">
+  <div
+    :class="[
+      'inline-flex items-center gap-3 select-none text-[#2F66C4] dark:text-[#6EA8FE]',
+      className,
+    ]"
+  >
     <BrandLogo :size="height" />
-    <span
-      :style="{ fontSize: `${fontSize}px`, lineHeight: 1 }"
-      class="font-semibold tracking-tight text-[#1E63CE] dark:text-[#70ACFE]"
-    >
+    <span :style="{ fontSize: `${fontSize}px`, lineHeight: 1 }" class="font-semibold tracking-tight">
       Elysola
     </span>
   </div>

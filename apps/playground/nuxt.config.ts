@@ -31,8 +31,9 @@ export default defineNuxtConfig({
         },
       ],
       link: [
-        { rel: "icon", type: "image/svg+xml", href: "/icon.svg" },
-        { rel: "apple-touch-icon", href: "/icon.svg" },
+        { rel: "icon", type: "image/png", sizes: "32x32", href: "/favicon-32.png" },
+        { rel: "icon", type: "image/png", sizes: "16x16", href: "/favicon-16.png" },
+        { rel: "apple-touch-icon", sizes: "256x256", href: "/apple-touch-icon.png" },
         // 全站字体：Maple Mono NF CN（OFL-1.1，v7.9），由 ZeoSeven FontsAPI 按 unicode-range 分包提供。
         // 四个字重同属 "Maple Mono NF CN" 族，对应 font-normal / medium / semibold / bold。
         { rel: "preconnect", href: "https://fontsapi.zeoseven.com", crossorigin: "" },
