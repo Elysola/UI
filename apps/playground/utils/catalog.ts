@@ -204,6 +204,11 @@ const groups: DocGroup[] = [
       { name: "hover-card", title: "HoverCard 悬停卡片", description: "预览用户信息卡。" },
       { name: "toast", title: "Toast 吐司提示", description: "全局操作反馈队列。" },
       { name: "sheet", title: "Sheet 抽屉面板", description: "资源详情、配置与辅助操作面板。" },
+      {
+        name: "notification-center",
+        title: "NotificationCenter 通知中心",
+        description: "持久通知收件箱：未读徽标、分组与批量已读。",
+      },
     ],
   },
   {
