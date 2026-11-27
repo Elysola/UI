@@ -296,6 +296,11 @@ const groups: DocGroup[] = [
         description: "剪贴板、防抖节流、异步状态、轮询与快捷键基础设施。",
       },
       { name: "scroll-area", title: "ScrollArea 滚动区", description: "自定义滚动条容器。" },
+      {
+        name: "virtual-scroll",
+        title: "VirtualScroll 虚拟滚动",
+        description: "万级行数据的窗口化渲染与程序化定位。",
+      },
       { name: "aspect-ratio", title: "AspectRatio 宽高比", description: "固定比例容器。" },
       {
         name: "visually-hidden",
