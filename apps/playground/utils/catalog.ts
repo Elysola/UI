@@ -112,6 +112,11 @@ const groups: DocGroup[] = [
         description: "面向容器、任务与执行流的运维等宽控制台日志流组件。",
       },
       { name: "progress", title: "Progress 进度条", description: "任务进度与百分比。" },
+      {
+        name: "sparkline",
+        title: "Sparkline 迷你趋势图",
+        description: "零依赖 SVG 时间序列微图，趋势自动语义着色。",
+      },
       { name: "skeleton", title: "Skeleton 骨架屏", description: "加载占位。" },
       { name: "empty-state", title: "EmptyState 空状态", description: "空数据页面引导。" },
       {
