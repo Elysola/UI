@@ -131,6 +131,11 @@ const groups: DocGroup[] = [
         description: "面向服务、部署、节点与任务状态的语义化状态标识。",
       },
       { name: "timeline", title: "Timeline 时间线", description: "操作日志与变更历史。" },
+      {
+        name: "diff-viewer",
+        title: "DiffViewer 差异对比",
+        description: "配置与文本的行级差异对比，支持统一与分屏视图。",
+      },
     ],
   },
   {
