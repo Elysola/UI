@@ -105,6 +105,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
 import { cn } from '../../utils/cn'
+import { useClipboard } from '../../composables/useClipboard'
 import type { LogEntry, LogViewerLevel, LogViewerProps } from './types'
 
 const props = withDefaults(defineProps<LogViewerProps>(), {
@@ -122,7 +123,6 @@ const props = withDefaults(defineProps<LogViewerProps>(), {
 })
 
 const searchQuery = ref('')
-const copied = ref(false)
 const isFollowing = ref(props.autoScroll)
 const viewportRef = ref<HTMLElement | null>(null)
 
@@ -203,16 +203,10 @@ watch(isFollowing, (val) => {
   }
 })
 
+const { copied, copy } = useClipboard()
+
 async function copyLogs() {
   const text = filteredEntries.value.map((e) => e.message).join('\n')
-  try {
-    await navigator.clipboard.writeText(text)
-    copied.value = true
-    setTimeout(() => {
-      copied.value = false
-    }, 2000)
-  } catch {
-    // fallback
-  }
+  await copy(text)
 }
 </script>

@@ -96,6 +96,7 @@ export * from "./composables/useClipboard";
 export * from "./composables/useDebounce";
 export * from "./composables/useAsyncState";
 export * from "./composables/useHotkeys";
+export * from "./composables/useStreaming";
 export * from "./composables/useVirtualizer";
 export * from "./locale";
 export * from "./locale/messages";

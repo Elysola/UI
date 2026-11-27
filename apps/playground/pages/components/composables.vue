@@ -76,17 +76,47 @@
         </p>
       </div>
     </ComponentExample>
+    <ComponentExample title="useStreaming + LogViewer：实时日志追加">
+      <template #description>
+        数据源（WebSocket / SSE / 轮询）由调用方持有，<code>useStreaming</code> 负责暂停缓冲与环形上限，LogViewer 负责渲染与跟随滚动。暂停期间到达的日志不会丢失，恢复时一次性补齐。
+      </template>
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <Button size="sm" :variant="streamRunning ? 'destructive' : 'primary'" @click="toggleStream">
+            {{ streamRunning ? '停止模拟流' : '启动模拟流' }}
+          </Button>
+          <Button size="sm" variant="outline" @click="stream.togglePause()">
+            {{ streamPaused ? '恢复追加' : '暂停追加' }}
+          </Button>
+          <Button size="sm" variant="ghost" @click="stream.clear()">清空</Button>
+          <span class="text-sm text-slate-500 dark:text-slate-400">
+            累计接收 {{ streamTotalReceived }} 条
+            <template v-if="streamPendingCount > 0">
+              · 暂停缓冲中 {{ streamPendingCount }} 条
+            </template>
+          </span>
+        </div>
+        <LogViewer
+          :logs="streamEntries"
+          title="gateway-api · live tail"
+          height="16rem"
+          :auto-scroll="!streamPaused"
+          :show-line-numbers="true"
+        />
+      </div>
+    </ComponentExample>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
+import { onBeforeUnmount, ref, watch } from 'vue'
 import {
   useAsyncState,
   useClipboard,
   useDebounce,
   useHotkeys,
   usePolling,
+  useStreaming,
 } from '@elysola/ui'
 
 const clipboardText = ref('curl -fsSL https://install.elysola.org | sh')
@@ -137,5 +167,63 @@ function togglePolling() {
 const hotkeyCount = ref(0)
 useHotkeys('mod+k', () => {
   hotkeyCount.value += 1
+})
+
+const stream = useStreaming<string>({ maxEntries: 500 })
+const {
+  entries: streamEntries,
+  paused: streamPaused,
+  pendingCount: streamPendingCount,
+  totalReceived: streamTotalReceived,
+} = stream
+const streamRunning = ref(false)
+let streamTimer: ReturnType<typeof setInterval> | null = null
+
+const streamSamples = [
+  '[info] GET /api/v1/nodes 200 12ms',
+  '[info] GET /api/v1/deployments 200 8ms',
+  '[debug] cache hit: node-metrics shard-3',
+  '[warn] slow query: list pods (412ms)',
+  '[info] POST /api/v1/deployments/gateway-api/scale 204 31ms',
+  '[error] upstream timeout: metrics-ingest:9090 (3000ms exceeded)',
+  '[info] GET /healthz 200 1ms',
+  '[debug] leader lease renewed',
+  '[warn] memory pressure on node-sh-03: 91% used',
+  '[info] reconciliation complete in 2.4s',
+]
+
+function timestamp() {
+  return new Date().toLocaleTimeString('zh-CN', { hour12: false })
+}
+
+function startStream() {
+  if (streamTimer) return
+  streamRunning.value = true
+  streamTimer = setInterval(() => {
+    const batchSize = 1 + Math.floor(Math.random() * 3)
+    const batch: string[] = []
+    for (let i = 0; i < batchSize; i += 1) {
+      const sample = streamSamples[Math.floor(Math.random() * streamSamples.length)]
+      batch.push(`${timestamp()} ${sample}`)
+    }
+    stream.append(batch)
+  }, 700)
+}
+
+function stopStream() {
+  if (streamTimer) {
+    clearInterval(streamTimer)
+    streamTimer = null
+  }
+  streamRunning.value = false
+}
+
+function toggleStream() {
+  if (streamRunning.value) stopStream()
+  else startStream()
+}
+
+onBeforeUnmount(() => {
+  stopStream()
 })
 </script>
