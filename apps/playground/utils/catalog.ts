@@ -290,6 +290,11 @@ const groups: DocGroup[] = [
         title: "i18n 国际化",
         description: "组件库内置文案注入、双语包与动态切换。",
       },
+      {
+        name: "composables",
+        title: "Composables 组合式函数",
+        description: "剪贴板、防抖节流、异步状态、轮询与快捷键基础设施。",
+      },
       { name: "scroll-area", title: "ScrollArea 滚动区", description: "自定义滚动条容器。" },
       { name: "aspect-ratio", title: "AspectRatio 宽高比", description: "固定比例容器。" },
       {

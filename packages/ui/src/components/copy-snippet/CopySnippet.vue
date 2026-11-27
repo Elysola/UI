@@ -78,6 +78,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useClipboard } from '../../composables/useClipboard'
 import { cn } from '../../utils/cn'
 import type { CopySnippetProps } from './types'
 
@@ -91,7 +92,7 @@ const props = withDefaults(defineProps<CopySnippetProps>(), {
 })
 
 const activeTabIndex = ref(0)
-const copied = ref(false)
+const { copied, copy } = useClipboard()
 
 const hasTabs = computed(() => props.commands.length > 1)
 
@@ -130,17 +131,7 @@ const snippetClasses = computed(() => {
   )
 })
 
-async function copyCommand() {
-  const text = activeCommandText.value
-  if (!text) return
-  try {
-    await navigator.clipboard.writeText(text)
-    copied.value = true
-    setTimeout(() => {
-      copied.value = false
-    }, 2000)
-  } catch {
-    // fallback
-  }
+function copyCommand() {
+  void copy(activeCommandText.value)
 }
 </script>
