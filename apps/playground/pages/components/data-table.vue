@@ -35,6 +35,19 @@
       </div>
     </ComponentExample>
 
+    <ComponentExample title="列宽调整与内联编辑" description="resizable 列可拖拽调整宽度；editable 列点击进入编辑，Enter/失焦提交、Escape 取消。组件只发出 cell-edit 意图事件，数据写回由调用方处理。" :code="rcCodeEditing">
+      <div class="space-y-3">
+        <DataTable :columns="editingColumns" :rows="editingRows" row-key="id" density="compact" @cell-edit="handleCellEdit">
+          <template #cell-status="{ value }">
+            <StatusBadge :status="value === '在线' ? 'online' : value === '维护' ? 'degraded' : 'offline'" :label="value" size="xs" />
+          </template>
+        </DataTable>
+        <p v-if="lastEdit" class="text-xs text-muted-foreground">
+          最近提交：<span class="font-mono">{{ lastEdit }}</span>
+        </p>
+      </div>
+    </ComponentExample>
+
     <ApiTable :rows="apiRows" />
 
     <DocPageNav name="data-table" />
@@ -62,6 +75,46 @@ const rows = ref([
   { name: 'fra-edge-04', region: '德国法兰克福', status: '维护', latency: '32ms' },
   { name: 'sjc-edge-03', region: '美国硅谷', status: '离线', latency: '—' }
 ])
+
+const editingColumns = [
+  { key: 'name', label: '节点', resizable: true },
+  { key: 'region', label: '地域', resizable: true },
+  { key: 'status', label: '状态', slot: true },
+  { key: 'latency', label: '延迟', align: 'right' as const, editable: true }
+]
+const editingRows = ref([
+  { id: 1, name: 'hkg-edge-01', region: '中国香港', status: '在线', latency: '8ms' },
+  { id: 2, name: 'nrt-edge-02', region: '日本东京', status: '在线', latency: '14ms' },
+  { id: 3, name: 'fra-edge-04', region: '德国法兰克福', status: '维护', latency: '32ms' }
+])
+const lastEdit = ref('')
+
+function handleCellEdit(edit: { column: string; rowKey: string | number; value: string }) {
+  const target = editingRows.value.find((row) => String(row.id) === String(edit.rowKey))
+  if (target) {
+    ;(target as Record<string, unknown>)[edit.column] = edit.value
+    lastEdit.value = `${edit.rowKey} · ${edit.column} → ${edit.value}`
+  }
+}
+
+const rcCodeEditing = `<DataTable
+  :columns="columns"
+  :rows="rows"
+  row-key="id"
+  @cell-edit="handleCellEdit"
+/>
+
+// columns 中标记交互能力
+const columns = [
+  { key: 'name', label: '节点', resizable: true },
+  { key: 'latency', label: '延迟', editable: true }
+]
+
+// 组件只发出意图，数据写回由调用方处理
+function handleCellEdit({ column, rowKey, value }) {
+  const row = rows.value.find((r) => String(r.id) === String(rowKey))
+  if (row) row[column] = value
+}`
 
 const rcCode0 = `<DataTable
   v-model:selected="selected"
