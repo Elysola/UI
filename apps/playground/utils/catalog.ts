@@ -136,6 +136,11 @@ const groups: DocGroup[] = [
         title: "DiffViewer 差异对比",
         description: "配置与文本的行级差异对比，支持统一与分屏视图。",
       },
+      {
+        name: "json-viewer",
+        title: "JsonViewer JSON 查看器",
+        description: "可折叠的 JSON 结构树，类型着色与值复制。",
+      },
     ],
   },
   {
