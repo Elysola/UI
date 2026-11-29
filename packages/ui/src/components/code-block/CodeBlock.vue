@@ -75,6 +75,9 @@ const commonLoc = useComponentLocale('common')
 const codeBlockLoc = useComponentLocale('codeBlock')
 
 const bodyId = useId()
+// Same-page siblings often share filename/language, so axe's landmark-is-unique
+// rule requires an instance discriminator. `useId` is hydration-safe and unique.
+const instanceIndex = Number((useId() ?? '').replace(/\D/g, '')) || 0
 const copied = shallowRef(false)
 const contentElement = shallowRef<HTMLElement | null>(null)
 const showBottomFade = shallowRef(false)
@@ -94,7 +97,10 @@ const isCollapsed = computed(() => props.collapsible && collapsed.value)
 const effectiveIcon = computed(() => resolveCodeBlockIcon(props.icon, props.language, props.filename))
 const hasHeader = computed(() => Boolean(props.filename || props.language || props.copyable || props.collapsible || effectiveIcon.value))
 const sourceKey = computed(() => `${colorTheme.value}\u0000${props.language}\u0000${props.code}`)
-const regionLabel = computed(() => props.filename || props.language || codeBlockLoc.value.region)
+const regionLabel = computed(() => {
+  const base = props.filename || props.language || codeBlockLoc.value.region
+  return `${base} ${instanceIndex}`
+})
 
 const headerClasses = computed(() => {
   return cn(

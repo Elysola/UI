@@ -10,7 +10,7 @@
         <span
           class="inline-flex shrink-0 items-center gap-1.5 rounded-full px-2 py-0.5 text-[11px] font-semibold tracking-wide ring-1 ring-inset"
           :class="isDev
-            ? 'bg-amber-500/10 text-amber-700 ring-amber-500/25 dark:bg-amber-400/10 dark:text-amber-300 dark:ring-amber-400/25'
+            ? 'bg-amber-500/10 text-amber-800 ring-amber-500/25 dark:bg-amber-400/10 dark:text-amber-300 dark:ring-amber-400/25'
             : 'bg-[#2563EB]/10 text-[#1D4ED8] ring-[#2563EB]/25 dark:bg-[#70ACFE]/10 dark:text-[#70ACFE] dark:ring-[#70ACFE]/25'"
         >
           <span
@@ -31,9 +31,9 @@
             </svg>
             {{ branch }}
           </span>
-          <span v-if="shortSha" class="ml-1 font-mono text-[11px] text-slate-500 dark:text-slate-400">@{{ shortSha }}</span>
+          <span v-if="shortSha" class="ml-1 font-mono text-[11px] text-slate-600 dark:text-slate-400">@{{ shortSha }}</span>
           <span class="mx-2 hidden text-slate-300 sm:inline dark:text-slate-700">·</span>
-          <span class="hidden text-slate-500 sm:inline dark:text-slate-400">此环境包含未发布的组件与实验性功能。</span>
+          <span class="hidden text-slate-600 sm:inline dark:text-slate-400">此环境包含未发布的组件与实验性功能。</span>
         </p>
       </div>
 

@@ -7,9 +7,17 @@ const scanAccessibility = async (page: import("@playwright/test").Page) => {
   expect(results.violations).toEqual([]);
 };
 
+// Navigate and wait for Nuxt hydration. The SSR HTML is visible long before
+// hydration completes, so a heading-visible check alone lets clicks land on
+// inert elements whose handlers are not attached yet.
+const gotoHydrated = async (page: import("@playwright/test").Page, path: string) => {
+  await page.goto(path);
+  await page.waitForLoadState("networkidle");
+};
+
 test.describe("high-interaction component accessibility", () => {
   test("dialog closes with Escape and restores focus", async ({ page }) => {
-    await page.goto("/components/dialog");
+    await gotoHydrated(page, "/components/dialog");
     await expect(page.getByRole("heading", { name: "Dialog 对话框" })).toBeVisible();
     const trigger = page.getByRole("button", { name: "打开对话框" });
 
@@ -24,7 +32,7 @@ test.describe("high-interaction component accessibility", () => {
   });
 
   test("sheet closes with Escape and restores focus", async ({ page }) => {
-    await page.goto("/components/sheet");
+    await gotoHydrated(page, "/components/sheet");
     await expect(page.getByRole("heading", { name: "Sheet 抽屉面板" })).toBeVisible();
     const trigger = page.getByRole("button", { name: "查看实例详情" });
 
@@ -39,7 +47,7 @@ test.describe("high-interaction component accessibility", () => {
   });
 
   test("command palette supports keyboard navigation", async ({ page }) => {
-    await page.goto("/components/command-palette");
+    await gotoHydrated(page, "/components/command-palette");
     await expect(page.getByRole("heading", { name: "CommandPalette 命令面板" })).toBeVisible();
     const trigger = page.getByRole("button", { name: /打开命令面板/ });
 
@@ -53,7 +61,7 @@ test.describe("high-interaction component accessibility", () => {
   });
 
   test("combobox selects an option with the keyboard", async ({ page }) => {
-    await page.goto("/components/combobox");
+    await gotoHydrated(page, "/components/combobox");
     await expect(page.getByRole("heading", { name: "Combobox 组合框" })).toBeVisible();
     const combobox = page.getByRole("combobox", { name: "边缘节点" });
 
@@ -67,7 +75,7 @@ test.describe("high-interaction component accessibility", () => {
   });
 
   test("multi-select removes an item and announces its selected state", async ({ page }) => {
-    await page.goto("/components/multi-select");
+    await gotoHydrated(page, "/components/multi-select");
     await expect(page.getByRole("heading", { name: "MultiSelect 多选" })).toBeVisible();
     const combobox = page.getByRole("combobox", { name: "部署区域" });
 
@@ -82,7 +90,7 @@ test.describe("high-interaction component accessibility", () => {
   });
 
   test("resizable panel responds to keyboard sizing", async ({ page }) => {
-    await page.goto("/components/resizable-panel");
+    await gotoHydrated(page, "/components/resizable-panel");
     await expect(page.getByRole("heading", { name: "ResizablePanel 可调面板" })).toBeVisible();
     const separator = page.getByRole("separator", { name: "调整面板大小" });
 
@@ -95,16 +103,18 @@ test.describe("high-interaction component accessibility", () => {
   });
 
   test("toast exposes status feedback", async ({ page }) => {
-    await page.goto("/components/toast");
+    await gotoHydrated(page, "/components/toast");
     await expect(page.getByRole("heading", { name: "Toast 吐司提示" })).toBeVisible();
 
     await page.getByRole("button", { name: "Success" }).click();
-    await expect(page.getByRole("status")).toContainText("操作已成功执行");
+    // Multiple live regions exist on the page (copy feedback, secrets), so
+    // match the toast container by content instead of role alone.
+    await expect(page.getByRole("status").filter({ hasText: "操作已成功执行" })).toBeVisible();
     await scanAccessibility(page);
   });
 
   test("file upload can open its picker with the keyboard", async ({ page }) => {
-    await page.goto("/components/file-upload");
+    await gotoHydrated(page, "/components/file-upload");
     await expect(page.getByRole("heading", { name: "FileUpload 文件上传" })).toBeVisible();
     const dropzone = page.getByRole("button", { name: /上传文件/ }).first();
 

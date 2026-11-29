@@ -30,7 +30,9 @@
   --surface-muted: #f8fafc;
   --surface-elevated: #f1f5f9;
   --muted: #f1f5f9;
-  --muted-foreground: #64748b;
+  /* #64748b only reaches 4.34:1 on muted surfaces, below WCAG AA 4.5:1.
+     This darker slate keeps the same hue family while passing AA on every surface. */
+  --muted-foreground: #556778;
   --border: #e2e8f0;
   --border-muted: #f1f5f9;
   --primary: var(--rc-blue-600);

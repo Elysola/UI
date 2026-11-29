@@ -22,9 +22,11 @@
         </slot>
       </div>
       <div class="flex-1 min-w-0">
-        <h4 v-if="title" class="text-sm font-medium tracking-tight mb-0.5">
+        <!-- A banner is flow content, not a document heading — use a styled
+             paragraph so banners never break the page outline. -->
+        <p v-if="title" class="text-sm font-medium tracking-tight mb-0.5">
           {{ title }}
-        </h4>
+        </p>
         <div class="text-xs leading-relaxed opacity-90">
           <slot>{{ description }}</slot>
         </div>

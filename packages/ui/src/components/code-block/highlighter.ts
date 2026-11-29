@@ -36,8 +36,27 @@ const createHighlighter = async (): Promise<HighlighterCore> => {
     import("shiki/dist/themes/github-light.mjs"),
   ]);
 
+  // Several github-light token colors fall below WCAG AA 4.5:1 on the
+  // light code surface (#f8fafc). Darkened replacements keep the same hue
+  // family: green tags 4.42→4.85, keyword red 4.37→5.12, orange 3.34→4.81.
+  // Diff-only colors (#fafbfc/#f6f8fa) are skipped: they paint gutter rows
+  // that carry their own backgrounds rather than code text.
+  const LIGHT_COLOR_FIXES: Record<string, string> = {
+    "#22863a": "#1a7f37",
+    "#d73a49": "#cf222e",
+    "#e36209": "#bc4c00",
+  };
+  const accessibleLightTheme = {
+    ...lightTheme,
+    tokenColors: (lightTheme.tokenColors ?? []).map((scope) => {
+      const foreground = scope?.settings?.foreground?.toLowerCase();
+      const fixed = foreground ? LIGHT_COLOR_FIXES[foreground] : undefined;
+      return fixed ? { ...scope, settings: { ...scope.settings, foreground: fixed } } : scope;
+    }),
+  };
+
   return createHighlighterCore({
-    themes: [darkTheme, lightTheme],
+    themes: [darkTheme, accessibleLightTheme],
     langs: [],
     engine: createJavaScriptRegexEngine(),
   });

@@ -16,6 +16,7 @@
             type="text"
             role="combobox"
             aria-autocomplete="list"
+            aria-expanded="true"
             aria-controls="command-palette-list"
             :aria-activedescendant="activeItem ? itemDomId(activeItem) : undefined"
             :placeholder="effectivePlaceholder"

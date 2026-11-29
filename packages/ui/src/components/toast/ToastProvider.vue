@@ -22,9 +22,11 @@
         ]"
       >
         <div class="flex-1 min-w-0">
-          <h5 v-if="item.title" class="text-xs font-semibold mb-0.5 tracking-tight">
+          <!-- Toasts are transient feedback, not document structure — a heading
+               here would corrupt the host page's outline. -->
+          <p v-if="item.title" class="text-xs font-semibold mb-0.5 tracking-tight">
             {{ item.title }}
-          </h5>
+          </p>
           <p v-if="item.description" class="text-xs opacity-90 leading-relaxed">
             {{ item.description }}
           </p>

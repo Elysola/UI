@@ -23,6 +23,7 @@ export default defineNuxtConfig({
   ],
   app: {
     head: {
+      htmlAttrs: { lang: "zh-CN" },
       title: "Elysola UI · Elysola 设计系统",
       script: [
         {
