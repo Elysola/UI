@@ -111,6 +111,11 @@ const groups: DocGroup[] = [
         title: "LogViewer 日志查看器",
         description: "面向容器、任务与执行流的运维等宽控制台日志流组件。",
       },
+      {
+        name: "terminal",
+        title: "Terminal 终端输出",
+        description: "解析 ANSI 转义序列的终端输出渲染器，支持 256 色与真彩色构建日志。",
+      },
       { name: "progress", title: "Progress 进度条", description: "任务进度与百分比。" },
       {
         name: "sparkline",
