@@ -1,5 +1,5 @@
 <template>
-  <Field :id="id" :label="label" :hint="hint" :error="error" :required="required">
+  <Field :id="id" :name="name" :label="label" :hint="hint" :error="error" :required="required">
     <template #default="field">
     <div :class="inputClasses">
       <div v-if="$slots.leading" class="pointer-events-none flex shrink-0 items-center font-medium text-slate-500 dark:text-slate-400">
@@ -16,9 +16,9 @@
         :aria-describedby="field.describedby"
         :aria-invalid="field.invalid || undefined"
         :class="controlClasses"
-        @input="$emit('update:modelValue', ($event.target as HTMLInputElement).value)"
+        @input="onInput"
         @focus="$emit('focus', $event)"
-        @blur="$emit('blur', $event)"
+        @blur="onBlur"
       />
       <div v-if="$slots.trailing" class="flex shrink-0 items-center font-medium text-slate-500 dark:text-slate-400">
         <slot name="trailing" />
@@ -31,12 +31,15 @@
 <script setup lang="ts">
 import { computed, useSlots } from 'vue'
 import Field from '../field/Field.vue'
+import { useFormField } from '../form/useFormField'
 import { cn } from '../../utils/cn'
 
 export interface InputProps {
   modelValue?: string | number
   type?: string
   id?: string
+  /** Dot-separated path into the parent Form model; enables validation binding. */
+  name?: string
   placeholder?: string
   label?: string
   hint?: string
@@ -52,6 +55,7 @@ const props = withDefaults(defineProps<InputProps>(), {
   modelValue: '',
   type: 'text',
   id: undefined,
+  name: undefined,
   placeholder: '',
   label: '',
   hint: '',
@@ -63,11 +67,28 @@ const props = withDefaults(defineProps<InputProps>(), {
   class: ''
 })
 
-defineEmits<{
-  (e: 'update:modelValue', value: string): void
+const emit = defineEmits<{
+  (e: 'update:modelValue', value: string | number): void
   (e: 'focus', event: FocusEvent): void
   (e: 'blur', event: FocusEvent): void
 }>()
+
+const formField = useFormField({ path: () => props.name })
+
+const onInput = (event: Event) => {
+  const raw = (event.target as HTMLInputElement).value
+  if (props.type === 'number' && raw !== '') {
+    const numeric = Number(raw)
+    emit('update:modelValue', Number.isNaN(numeric) ? raw : numeric)
+    return
+  }
+  emit('update:modelValue', raw)
+}
+
+const onBlur = (event: FocusEvent) => {
+  formField.notifyBlur()
+  emit('blur', event)
+}
 
 const slots = useSlots()
 
