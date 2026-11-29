@@ -127,10 +127,10 @@
         @node-drag-start="emit('node-drag-start', $event)"
         @node-drop="emit('node-drop', $event)"
       >
-        <template #icon="slotProps: any">
+        <template #icon="slotProps: Record<string, unknown>">
           <slot name="icon" v-bind="slotProps" />
         </template>
-        <template #label="slotProps: any">
+        <template #label="slotProps: Record<string, unknown>">
           <slot name="label" v-bind="slotProps" />
         </template>
       </TreeViewNode>

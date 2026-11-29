@@ -116,6 +116,11 @@ const groups: DocGroup[] = [
         title: "Terminal 终端输出",
         description: "解析 ANSI 转义序列的终端输出渲染器，支持 256 色与真彩色构建日志。",
       },
+      {
+        name: "charts",
+        title: "Charts 图表",
+        description: "折线/面积、柱状、环形与仪表盘 SVG 图表，面向控制台资源监控。",
+      },
       { name: "progress", title: "Progress 进度条", description: "任务进度与百分比。" },
       {
         name: "sparkline",

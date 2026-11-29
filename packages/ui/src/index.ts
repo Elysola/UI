@@ -87,6 +87,7 @@ export * from "./components/notification-center";
 export * from "./components/json-viewer";
 export * from "./components/log-viewer";
 export * from "./components/terminal";
+export * from "./components/charts";
 export * from "./components/copy-snippet";
 export * from "./components/secret-field";
 export * from "./components/icon";
