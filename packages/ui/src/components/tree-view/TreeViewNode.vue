@@ -127,10 +127,10 @@
         @node-drag-start="emit('node-drag-start', $event)"
         @node-drop="emit('node-drop', $event)"
       >
-        <template #icon="slotProps: Record<string, unknown>">
+        <template #icon="slotProps">
           <slot name="icon" v-bind="slotProps" />
         </template>
-        <template #label="slotProps: Record<string, unknown>">
+        <template #label="slotProps">
           <slot name="label" v-bind="slotProps" />
         </template>
       </TreeViewNode>
@@ -143,7 +143,7 @@ import { computed, ref } from 'vue'
 import { Icon } from '../icon'
 import { cn } from '../../utils/cn'
 import { useComponentLocale } from '../../locale'
-import type { TreeHighlightVariant, TreeNode } from './types'
+import type { TreeHighlightVariant, TreeNode, TreeNodeSlotProps } from './types'
 
 defineOptions({ name: 'TreeViewNode' })
 
@@ -158,6 +158,11 @@ const props = defineProps<{
   loadingIds: string[]
   highlightVariant: TreeHighlightVariant
 }>()
+
+defineSlots<{
+  icon?: (props: TreeNodeSlotProps) => unknown;
+  label?: (props: TreeNodeSlotProps) => unknown;
+}>();
 
 const emit = defineEmits<{
   (event: 'toggle', id: string): void

@@ -39,6 +39,7 @@ import { computed, ref, watch } from 'vue'
 import { cn } from '../../utils/cn'
 import { useComponentLocale } from '../../locale'
 import TreeViewNode from './TreeViewNode.vue'
+import type { TreeNodeSlotProps } from './types'
 import type { TreeDropEvent, TreeHighlightVariant, TreeNode } from './types'
 
 export interface TreeViewProps {
@@ -66,6 +67,11 @@ export interface TreeViewProps {
   label?: string
   class?: string
 }
+
+defineSlots<{
+  icon?: (props: TreeNodeSlotProps) => unknown;
+  label?: (props: TreeNodeSlotProps) => unknown;
+}>();
 
 const props = withDefaults(defineProps<TreeViewProps>(), {
   modelValue: undefined,

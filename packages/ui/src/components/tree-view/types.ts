@@ -11,6 +11,13 @@ export interface TreeNode {
   icon?: IconSource;
 }
 
+/** Slot props shared by the `icon` and `label` slots of tree nodes. */
+export interface TreeNodeSlotProps {
+  node: TreeNode;
+  expanded: boolean;
+  selected: boolean;
+}
+
 export interface TreeDropEvent {
   draggedNode: TreeNode;
   targetNode: TreeNode;

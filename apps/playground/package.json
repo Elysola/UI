@@ -8,7 +8,7 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "typecheck": "nuxt typecheck",
-    "test": "vitest run --passWithNoTests --exclude e2e/**"
+    "test": "vitest run --passWithNoTests --exclude 'e2e/**'"
   },
   "dependencies": {
     "@elysola/ui": "workspace:*",

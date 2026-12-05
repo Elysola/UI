@@ -1,0 +1,198 @@
+/* Shared presentation for the Terminal and Charts documentation scenarios. */
+.scenario-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.75rem;
+  min-width: 0;
+  color: var(--foreground);
+}
+.scenario-intro h1 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.5rem, 3vw, 1.875rem);
+  font-weight: 650;
+  line-height: 1.3;
+}
+.scenario-intro p,
+.scenario-section > p {
+  max-width: 64ch;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.8;
+}
+.scenario-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  min-width: 0;
+}
+.scenario-section h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.scenario-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.scenario-toolbar p {
+  margin-top: 0.25rem;
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+}
+.scenario-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.scenario-surface {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+}
+.scenario-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.scenario-panel {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+}
+.scenario-aside {
+  min-width: 0;
+  padding: 1.25rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface-muted);
+}
+.scenario-aside h3 {
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.scenario-note {
+  max-width: 64ch;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  color: var(--muted-foreground);
+}
+.scenario-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.scenario-status::before {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+  content: "";
+}
+.scenario-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.75rem;
+  color: var(--muted-foreground);
+}
+.scenario-options label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+}
+.scenario-options input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--primary);
+}
+.scenario-page button:focus-visible,
+.scenario-page input:focus-visible,
+.scenario-chart:focus-visible,
+.scenario-api:focus-visible,
+.scenario-page summary:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+.scenario-chart {
+  overflow-x: auto;
+  padding-block: 0.25rem;
+}
+.scenario-chart figure {
+  min-width: 480px;
+}
+.scenario-chart svg {
+  width: 100%;
+  height: auto;
+}
+.scenario-pair {
+  display: grid;
+  gap: 2rem;
+  min-width: 0;
+}
+.scenario-readings {
+  display: grid;
+  gap: 1rem;
+  font-size: 0.75rem;
+}
+.scenario-readings > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.scenario-readings dt {
+  color: var(--muted-foreground);
+}
+.scenario-readings dd {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.scenario-api {
+  min-width: 0;
+  overflow-x: auto;
+}
+.scenario-api > section {
+  min-width: 700px;
+}
+.scenario-code {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
+  gap: 0.75rem;
+}
+.scenario-code summary {
+  width: fit-content;
+  cursor: pointer;
+  font-size: 0.875rem;
+  color: var(--foreground);
+}
+.scenario-code[open] summary {
+  margin-bottom: 0.75rem;
+}
+@media (min-width: 1100px) {
+  .scenario-split {
+    grid-template-columns: minmax(0, 1fr) 12rem;
+  }
+  .scenario-aside {
+    border-top: 0;
+    border-left: 1px solid var(--border);
+  }
+  .scenario-pair {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scenario-page .terminal-cursor,
+  .scenario-page button {
+    animation: none;
+    transition: none;
+  }
+}
